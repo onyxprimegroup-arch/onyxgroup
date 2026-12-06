@@ -12,14 +12,12 @@
     :root {
       --gold: #FFC700;
       --gold-bright: #FFD633;
-      --gold-glow: rgba(255, 199, 0, 0.35);
+      --gold-glow: rgba(255, 199, 0, 0.38);
       --crimson: #8B1E22;
       --crimson-dark: #5E1114;
       --crimson-deep: #3D0A0C;
-      --obsidian: #0C0D10;
-      --charcoal: #14161B;
+      --ink-dark: #1A110B;
       --white: #FFFFFF;
-      --off-white: #F3F4F6;
       --font-serif: 'Playfair Display', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -32,7 +30,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--obsidian);
+      background-color: var(--crimson);
       color: var(--white);
       font-family: var(--font-sans);
       overflow-x: hidden;
@@ -48,10 +46,10 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--obsidian);
+      background: var(--crimson-deep);
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(var(--gold), var(--crimson));
+      background: var(--gold);
       border-radius: 4px;
     }
 
@@ -62,7 +60,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold), #FF4D4D, var(--gold));
+      background: linear-gradient(90deg, var(--gold), #FFFFFF, var(--gold));
       z-index: 9999;
       box-shadow: 0 0 12px var(--gold);
       transition: width 0.08s ease-out;
@@ -85,7 +83,7 @@
       position: fixed;
       width: 40px;
       height: 40px;
-      border: 1.5px solid rgba(255, 199, 0, 0.75);
+      border: 1.5px solid rgba(255, 199, 0, 0.85);
       border-radius: 50%;
       pointer-events: none;
       z-index: 9999;
@@ -100,15 +98,15 @@
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: var(--obsidian);
+      color: var(--crimson-deep);
       text-transform: uppercase;
     }
 
     .cursor-ring.hover-active {
       width: 72px;
       height: 72px;
-      background-color: rgba(255, 199, 0, 0.92);
-      border-color: var(--gold);
+      background-color: rgba(255, 199, 0, 0.94);
+      border-color: var(--crimson);
       box-shadow: 0 0 25px var(--gold-glow);
     }
 
@@ -132,11 +130,11 @@
 
     header.scrolled {
       padding: 15px 6%;
-      background: rgba(12, 13, 16, 0.88);
+      background: rgba(94, 17, 20, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 199, 0, 0.2);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      border-bottom: 1.5px solid rgba(255, 199, 0, 0.45);
+      box-shadow: 0 12px 35px rgba(61, 10, 12, 0.55);
     }
 
     .brand {
@@ -149,6 +147,7 @@
       font-size: 13px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
+      z-index: 1002;
     }
 
     .brand-box {
@@ -168,7 +167,7 @@
 
     .brand:hover .brand-box {
       background: var(--gold);
-      color: var(--obsidian);
+      color: var(--crimson-deep);
       transform: rotate(90deg);
       box-shadow: 0 0 18px var(--gold-glow);
     }
@@ -181,12 +180,12 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     nav a.nav-link {
       position: relative;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
       font-size: 11.5px;
       font-weight: 500;
@@ -247,7 +246,7 @@
     }
 
     .nav-cta:hover {
-      color: var(--obsidian);
+      color: var(--crimson-deep);
       box-shadow: 0 0 22px var(--gold-glow);
     }
 
@@ -266,12 +265,19 @@
     /* Mobile Hamburger */
     .menu-toggle {
       display: none;
-      background: none;
-      border: 1px solid var(--gold);
+      background: rgba(94, 17, 20, 0.85);
+      border: 1.5px solid var(--gold);
       color: var(--gold);
-      padding: 8px 12px;
-      font-size: 16px;
+      padding: 8px 13px;
+      font-size: 18px;
       cursor: pointer;
+      z-index: 1002;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--gold);
+      color: var(--crimson-deep);
     }
 
     /* HERO SECTION */
@@ -282,7 +288,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 140px 6% 70px;
+      padding: 140px 6% 75px;
       overflow: hidden;
     }
 
@@ -292,7 +298,7 @@
       background-image: url('images/homepic.jpg');
       background-size: cover;
       background-position: center;
-      filter: brightness(0.46) contrast(1.12) saturate(0.85);
+      filter: brightness(0.48) contrast(1.12) saturate(0.88);
       transform: scale(1.06);
       transition: transform 0.25s ease-out;
       z-index: 0;
@@ -302,8 +308,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 75% 30%, rgba(139, 30, 34, 0.25), transparent 55%),
-        linear-gradient(105deg, rgba(10, 12, 16, 0.92) 0%, rgba(12, 14, 18, 0.65) 55%, rgba(12, 14, 18, 0.45) 100%);
+        radial-gradient(circle at 75% 30%, rgba(139, 30, 34, 0.42), transparent 58%),
+        linear-gradient(105deg, rgba(45, 7, 9, 0.88) 0%, rgba(61, 10, 12, 0.62) 55%, rgba(61, 10, 12, 0.38) 100%);
       z-index: 1;
     }
 
@@ -346,7 +352,7 @@
 
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(3.1rem, 6.8vw, 5.8rem);
+      font-size: clamp(2.8rem, 6.8vw, 5.8rem);
       line-height: 1.03;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -365,7 +371,7 @@
       display: block;
       color: var(--gold);
       font-style: italic;
-      text-shadow: 0 10px 35px rgba(255, 199, 0, 0.22);
+      text-shadow: 0 10px 35px rgba(255, 199, 0, 0.24);
       opacity: 0;
       transform: translateY(35px);
       animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
@@ -380,7 +386,7 @@
     .hero-subtitle {
       font-size: clamp(1rem, 1.35vw, 1.16rem);
       line-height: 1.72;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       max-width: 570px;
       margin-bottom: 38px;
       font-weight: 400;
@@ -405,7 +411,7 @@
       gap: 10px;
       padding: 17px 30px;
       background: var(--gold);
-      color: var(--obsidian);
+      color: var(--crimson-deep);
       text-decoration: none;
       font-size: 11.5px;
       font-weight: 700;
@@ -441,8 +447,8 @@
       align-items: center;
       gap: 10px;
       padding: 17px 30px;
-      border: 1px solid rgba(255, 199, 0, 0.65);
-      background: rgba(12, 13, 16, 0.45);
+      border: 1.5px solid var(--gold);
+      background: rgba(94, 17, 20, 0.45);
       backdrop-filter: blur(6px);
       color: var(--gold);
       text-decoration: none;
@@ -456,9 +462,51 @@
 
     .btn-outline:hover {
       background: var(--crimson);
-      border-color: var(--crimson);
-      color: var(--white);
-      box-shadow: 0 12px 32px rgba(139, 30, 34, 0.55);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 12px 32px rgba(139, 30, 34, 0.65);
+    }
+
+    /* Crimson Button variant for Gold Sections */
+    .btn-crimson {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 17px 32px;
+      background: var(--crimson);
+      color: var(--gold);
+      border: 1.5px solid var(--crimson);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 26px rgba(139, 30, 34, 0.32);
+    }
+
+    .btn-crimson::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 199, 0, 0.35), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-deep);
+      color: var(--gold-bright);
+      box-shadow: 0 14px 34px rgba(94, 17, 20, 0.48);
+    }
+
+    .btn-crimson:hover::after {
+      left: 150%;
     }
 
     .btn-arrow {
@@ -466,7 +514,8 @@
     }
 
     .btn-primary:hover .btn-arrow,
-    .btn-outline:hover .btn-arrow {
+    .btn-outline:hover .btn-arrow,
+    .btn-crimson:hover .btn-arrow {
       transform: translate(4px, -4px);
     }
 
@@ -479,7 +528,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.8);
       text-decoration: none;
       font-size: 10.5px;
       font-weight: 600;
@@ -497,16 +546,15 @@
       animation: bounceDown 1.8s infinite;
     }
 
-    /* GOLD INTRODUCTION SECTION (Matching your Gold Reference Screenshot) */
+    /* SECTION 01: GOLD INTRODUCTION SECTION */
     .intro-gold-band {
       position: relative;
       background-color: var(--gold);
-      color: #1A110B;
+      color: var(--ink-dark);
       padding: 110px 6%;
       overflow: hidden;
     }
 
-    /* Subtle interactive grid shimmer on the gold section */
     .intro-gold-band::before {
       content: '';
       position: absolute;
@@ -530,7 +578,7 @@
     }
 
     .intro-left {
-      border-left: 2.5px solid var(--crimson);
+      border-left: 3px solid var(--crimson);
       padding-left: 28px;
       transition: transform 0.4s ease, border-width 0.3s ease;
     }
@@ -554,7 +602,7 @@
       font-size: clamp(2.1rem, 3.6vw, 3.1rem);
       font-weight: 700;
       line-height: 1.15;
-      color: #1A110B;
+      color: var(--ink-dark);
     }
 
     .intro-heading span {
@@ -586,7 +634,7 @@
       gap: 20px;
       margin-top: 30px;
       padding-top: 24px;
-      border-top: 1px solid rgba(139, 30, 34, 0.22);
+      border-top: 1px solid rgba(139, 30, 34, 0.24);
     }
 
     .opg-badge {
@@ -603,14 +651,15 @@
     }
 
     .opg-badge:hover {
-      background: var(--obsidian);
-      color: var(--gold);
+      background: var(--crimson-deep);
+      color: var(--gold-bright);
       transform: translateY(-3px) scale(1.03);
     }
 
     .intro-stats {
       display: flex;
-      gap: 32px;
+      flex-wrap: wrap;
+      gap: 28px;
     }
 
     .stat-item {
@@ -638,7 +687,7 @@
       margin-top: 4px;
     }
 
-    /* CRIMSON ACTIVITIES SECTION (Matching your Deep Red Grid Reference) */
+    /* SECTION 03: CRIMSON ACTIVITIES SECTION */
     .activities-section {
       position: relative;
       background-color: var(--crimson);
@@ -668,6 +717,14 @@
       width: 32px;
       height: 1.5px;
       background: var(--gold);
+    }
+
+    .section-eyebrow.crimson-eyebrow {
+      color: var(--crimson);
+    }
+
+    .section-eyebrow.crimson-eyebrow::before {
+      background: var(--crimson);
     }
 
     .activities-header {
@@ -715,7 +772,7 @@
       height: 360px;
       background: var(--crimson-deep);
       overflow: hidden;
-      border: 1px solid rgba(255, 199, 0, 0.2);
+      border: 1px solid rgba(255, 199, 0, 0.28);
       transform-style: preserve-3d;
       transition: transform 0.22s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
       text-decoration: none;
@@ -724,10 +781,9 @@
 
     .division-card:hover {
       border-color: var(--gold);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 199, 0, 0.22);
+      box-shadow: 0 24px 55px rgba(45, 7, 9, 0.65), 0 0 30px rgba(255, 199, 0, 0.25);
     }
 
-    /* Card Image with Zoom + Color Reveal */
     .card-bg {
       position: absolute;
       inset: 0;
@@ -743,27 +799,25 @@
       filter: brightness(0.78) contrast(1.14);
     }
 
-    /* Dark + Crimson Gradient Vignette */
     .card-vignette {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(35, 6, 8, 0.25) 0%,
-        rgba(35, 6, 8, 0.52) 52%,
-        rgba(28, 4, 6, 0.94) 100%
+        rgba(45, 7, 9, 0.22) 0%,
+        rgba(45, 7, 9, 0.52) 52%,
+        rgba(38, 5, 7, 0.94) 100%
       );
       transition: opacity 0.4s ease;
     }
 
-    /* Mouse-Tracking Radial Spotlight */
     .card-spotlight {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 199, 0, 0.24),
+        rgba(255, 199, 0, 0.26),
         transparent 65%
       );
       opacity: 0;
@@ -775,7 +829,6 @@
       opacity: 1;
     }
 
-    /* Animated Gold Corner Brackets on Hover */
     .card-corner {
       position: absolute;
       width: 18px;
@@ -807,15 +860,15 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       padding: 4px 10px;
-      background: rgba(12, 13, 16, 0.55);
-      border: 1px solid rgba(255, 199, 0, 0.35);
+      background: rgba(61, 10, 12, 0.72);
+      border: 1px solid rgba(255, 199, 0, 0.45);
       backdrop-filter: blur(4px);
       transition: all 0.35s ease;
     }
 
     .division-card:hover .card-number {
       background: var(--gold);
-      color: var(--obsidian);
+      color: var(--crimson-deep);
       transform: translateY(-2px);
     }
 
@@ -860,7 +913,7 @@
     .card-desc {
       font-size: 14px;
       line-height: 1.58;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       font-weight: 400;
     }
 
@@ -869,7 +922,7 @@
       height: 42px;
       flex-shrink: 0;
       border-radius: 50%;
-      border: 1px solid rgba(255, 199, 0, 0.5);
+      border: 1px solid rgba(255, 199, 0, 0.55);
       display: grid;
       place-items: center;
       color: var(--gold);
@@ -879,21 +932,35 @@
 
     .division-card:hover .card-arrow-btn {
       background: var(--gold);
-      color: var(--obsidian);
+      color: var(--crimson-deep);
       transform: rotate(45deg) scale(1.12);
       box-shadow: 0 0 18px var(--gold-glow);
     }
 
-    /* REAL ESTATE SPOTLIGHT & CTA BAND */
+    /* SECTION 04: REAL ESTATE FLAGSHIP SPOTLIGHT (SIGNATURE GOLD BAND) */
     .realestate-feature {
-      background: var(--obsidian);
-      padding: 105px 6%;
-      border-top: 2px solid var(--gold);
+      background-color: var(--gold);
+      color: var(--ink-dark);
+      padding: 110px 6%;
+      border-top: 3px solid var(--crimson-dark);
       position: relative;
       overflow: hidden;
     }
 
+    .realestate-feature::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139, 30, 34, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 30, 34, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
     .re-grid {
+      position: relative;
+      z-index: 2;
       max-width: 1320px;
       margin: 0 auto;
       display: grid;
@@ -905,8 +972,8 @@
     .re-image-frame {
       position: relative;
       overflow: hidden;
-      border: 1.5px solid rgba(255, 199, 0, 0.4);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      border: 2.5px solid var(--crimson);
+      box-shadow: 0 24px 55px rgba(94, 17, 20, 0.35);
     }
 
     .re-image-frame img {
@@ -926,7 +993,7 @@
       bottom: 20px;
       left: 20px;
       background: var(--crimson);
-      border: 1px solid var(--gold);
+      border: 1.5px solid var(--gold);
       color: var(--gold);
       padding: 10px 18px;
       font-size: 11px;
@@ -940,19 +1007,20 @@
       font-size: clamp(2rem, 3.4vw, 2.9rem);
       line-height: 1.15;
       margin-bottom: 20px;
-      color: var(--white);
+      color: var(--ink-dark);
     }
 
     .re-copy h2 span {
-      color: var(--gold);
+      color: var(--crimson);
       font-style: italic;
     }
 
     .re-copy p {
-      color: rgba(255, 255, 255, 0.82);
+      color: #24160E;
       font-size: 15.5px;
       line-height: 1.75;
       margin-bottom: 28px;
+      font-weight: 400;
     }
 
     .re-pillars {
@@ -964,11 +1032,11 @@
 
     .re-pillar {
       padding: 14px 16px;
-      background: rgba(139, 30, 34, 0.22);
-      border-left: 3px solid var(--gold);
+      background: rgba(139, 30, 34, 0.12);
+      border-left: 3.5px solid var(--crimson);
       font-size: 13px;
-      font-weight: 600;
-      color: var(--white);
+      font-weight: 700;
+      color: var(--crimson-deep);
       transition: all 0.3s ease;
     }
 
@@ -978,11 +1046,12 @@
       color: var(--gold);
     }
 
-    /* FOOTER */
+    /* FOOTER (DEEP CRIMSON ENDING) */
     footer {
-      background: #07080A;
-      border-top: 1px solid rgba(255, 199, 0, 0.25);
-      padding: 70px 6% 35px;
+      background: var(--crimson-dark);
+      border-top: 3px solid var(--gold);
+      padding: 75px 6% 38px;
+      color: var(--white);
     }
 
     .footer-top {
@@ -992,12 +1061,12 @@
       grid-template-columns: 1.4fr 1fr 1fr;
       gap: 48px;
       padding-bottom: 48px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 199, 0, 0.25);
     }
 
     .footer-brand p {
       margin-top: 18px;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.82);
       font-size: 14px;
       line-height: 1.7;
       max-width: 360px;
@@ -1020,7 +1089,7 @@
     }
 
     .footer-col a {
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.85);
       text-decoration: none;
       font-size: 13.5px;
       transition: color 0.25s ease, padding-left 0.25s ease;
@@ -1040,7 +1109,7 @@
       align-items: center;
       gap: 16px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .footer-bottom span {
@@ -1073,22 +1142,40 @@
       50% { transform: translateY(6px); }
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
+    /* Responsive Breakpoints (Tablet & Mobile View) */
+    @media (max-width: 1080px) {
+      header {
+        padding: 18px 5%;
+      }
       nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(12, 13, 16, 0.97);
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(320px, 84vw);
+        height: 100vh;
+        background: var(--crimson-deep);
+        border-left: 2px solid var(--gold);
         flex-direction: column;
-        padding: 28px 6%;
-        gap: 20px;
-        border-bottom: 2px solid var(--gold);
+        align-items: flex-start;
+        justify-content: center;
+        padding: 40px 32px;
+        gap: 22px;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: -15px 0 40px rgba(0, 0, 0, 0.45);
+        z-index: 1001;
       }
       nav.open {
-        display: flex;
+        right: 0;
+      }
+      nav a.nav-link {
+        font-size: 14px;
+        width: 100%;
+        padding: 8px 0;
+      }
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+        margin-top: 8px;
       }
       .menu-toggle {
         display: block;
@@ -1100,6 +1187,7 @@
       }
       .footer-top {
         grid-template-columns: 1fr;
+        gap: 32px;
       }
     }
 
@@ -1111,11 +1199,49 @@
       .cursor-ring {
         display: none;
       }
+      .brand {
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        gap: 10px;
+      }
+      .hero {
+        padding: 120px 5% 85px;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-primary,
+      .btn-outline,
+      .btn-crimson {
+        width: 100%;
+        justify-content: center;
+        padding: 16px 22px;
+      }
+      .intro-gold-band,
+      .activities-section,
+      .realestate-feature {
+        padding: 75px 5%;
+      }
       .divisions-grid {
         grid-template-columns: 1fr;
+        gap: 22px;
       }
       .division-card {
         height: 310px;
+      }
+      .card-content {
+        padding: 22px 20px;
+      }
+      .re-image-frame img {
+        height: 290px;
+      }
+      .re-pillars {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
       }
     }
   </style>
@@ -1129,7 +1255,7 @@
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
-  <!-- Navigation Header -->
+  <!-- Navigation Header (Links to External Pages) -->
   <header id="navbar">
     <a href="index.html" class="brand magnetic" data-cursor="HOME">
       <div class="brand-box"><span>OP</span></div>
@@ -1139,13 +1265,13 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
 
     <nav id="navMenu">
-      <a href="index.html" class="nav-link active" data-cursor="VIEW">Home</a>
-      <a href="#about" class="nav-link" data-cursor="READ">About</a>
-      <a href="#activities" class="nav-link" data-cursor="8 DIVISIONS">Services</a>
-      <a href="#real-estate" class="nav-link" data-cursor="PROPERTY">Real Estate</a>
-      <a href="#activities" class="nav-link" data-cursor="INVEST">Opportunities</a>
-      <a href="#activities" class="nav-link" data-cursor="PARTNER">Partnerships</a>
-      <a href="#contact" class="nav-cta magnetic" data-cursor="CONNECT">
+      <a href="index.html" class="nav-link active" data-cursor="HOME">Home</a>
+      <a href="about.html" class="nav-link" data-cursor="ABOUT">About</a>
+      <a href="services.html" class="nav-link" data-cursor="SERVICES">Services</a>
+      <a href="real-estate.html" class="nav-link" data-cursor="PROPERTY">Real Estate</a>
+      <a href="opportunities.html" class="nav-link" data-cursor="INVEST">Opportunities</a>
+      <a href="partnerships.html" class="nav-link" data-cursor="PARTNER">Partnerships</a>
+      <a href="contact.html" class="nav-cta magnetic" data-cursor="CONNECT">
         Contact Us <span class="arrow">↗</span>
       </a>
     </nav>
@@ -1173,10 +1299,10 @@
       </p>
 
       <div class="hero-buttons">
-        <a href="#activities" class="btn-primary magnetic" data-cursor="EXPLORE">
+        <a href="services.html" class="btn-primary magnetic" data-cursor="EXPLORE">
           Explore Our Services <span class="btn-arrow">↗</span>
         </a>
-        <a href="#contact" class="btn-outline magnetic" data-cursor="JOIN">
+        <a href="partnerships.html" class="btn-outline magnetic" data-cursor="JOIN">
           Partner With Us <span class="btn-arrow">↗</span>
         </a>
       </div>
@@ -1188,7 +1314,7 @@
     </a>
   </section>
 
-  <!-- GOLD INTRODUCTION SECTION -->
+  <!-- SECTION 01: GOLD INTRODUCTION SECTION -->
   <section class="intro-gold-band" id="about">
     <div class="intro-grid">
       <div class="intro-left reveal">
@@ -1229,7 +1355,7 @@
     </div>
   </section>
 
-  <!-- DEEP CRIMSON 8 ACTIVITIES GRID -->
+  <!-- SECTION 03: DEEP CRIMSON 8 ACTIVITIES GRID -->
   <section class="activities-section" id="activities">
     <div class="activities-container">
       <div class="section-eyebrow reveal">03 / OUR ACTIVITIES</div>
@@ -1246,7 +1372,7 @@
 
       <div class="divisions-grid">
         <!-- 01 Real Estate -->
-        <a href="#real-estate" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="real-estate.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/realestate1.jpg" alt="Real Estate" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1263,7 +1389,7 @@
         </a>
 
         <!-- 02 Corporate Training -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/corporatetraining1.jpg" alt="Corporate Training" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1280,7 +1406,7 @@
         </a>
 
         <!-- 03 Educational Consultation / Tours -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/educationaltour1.jpg" alt="Educational Consultation and Tours" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1297,7 +1423,7 @@
         </a>
 
         <!-- 04 General Trading -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/generaltrading.jpg" alt="General Trading" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1314,7 +1440,7 @@
         </a>
 
         <!-- 05 Interior & Furnishing -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/interior1.jpeg" alt="Interior and Furnishing" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1331,7 +1457,7 @@
         </a>
 
         <!-- 06 Gems & Jewelry -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/gems1.jpg" alt="Gems and Jewelry" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1348,7 +1474,7 @@
         </a>
 
         <!-- 07 Investment Opportunities -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="opportunities.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/investment1.jpg" alt="Investment Opportunities" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1365,7 +1491,7 @@
         </a>
 
         <!-- 08 Joint Ventures & Collaboration -->
-        <a href="#contact" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+        <a href="partnerships.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
           <img src="images/venture1.jpg" alt="Joint Ventures and Collaboration" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
@@ -1384,7 +1510,7 @@
     </div>
   </section>
 
-  <!-- REAL ESTATE FLAGSHIP SPOTLIGHT -->
+  <!-- SECTION 04: REAL ESTATE FLAGSHIP SPOTLIGHT (SIGNATURE GOLD) -->
   <section class="realestate-feature" id="real-estate">
     <div class="re-grid">
       <div class="re-image-frame reveal" data-cursor="PROPERTY">
@@ -1393,7 +1519,7 @@
       </div>
 
       <div class="re-copy reveal">
-        <div class="section-eyebrow">04 / REAL ESTATE EXCELLENCE</div>
+        <div class="section-eyebrow crimson-eyebrow">04 / REAL ESTATE EXCELLENCE</div>
         <h2>Strategic Property &amp; <span>Capital Growth.</span></h2>
         <p>
           At the core of Onyx Prime Group is a disciplined approach to high-value residential, commercial, and mixed-use real estate. We connect qualified investors, developers, and institutional partners with curated property assets positioned for long-term appreciation.
@@ -1406,14 +1532,14 @@
           <div class="re-pillar">Turnkey Interior &amp; Fit-Out</div>
         </div>
 
-        <a href="#contact" class="btn-primary magnetic" data-cursor="INQUIRE">
-          Request Real Estate Portfolio <span class="btn-arrow">↗</span>
+        <a href="real-estate.html" class="btn-crimson magnetic" data-cursor="PORTFOLIO">
+          Explore Real Estate Division <span class="btn-arrow">↗</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (DEEP CRIMSON ENDING) -->
   <footer id="contact">
     <div class="footer-top">
       <div class="footer-brand">
@@ -1430,19 +1556,19 @@
         <h4>Navigation</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="#about">About Onyx Prime</a></li>
-          <li><a href="#real-estate">Real Estate</a></li>
-          <li><a href="#activities">Our 8 Divisions</a></li>
+          <li><a href="about.html">About Onyx Prime</a></li>
+          <li><a href="real-estate.html">Real Estate</a></li>
+          <li><a href="services.html">Our 8 Divisions</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Core Sectors</h4>
         <ul>
-          <li><a href="#real-estate">Real Estate &amp; Interiors</a></li>
-          <li><a href="#activities">Investment &amp; Joint Ventures</a></li>
-          <li><a href="#activities">Corporate &amp; Educational</a></li>
-          <li><a href="#activities">General Trading &amp; Gems</a></li>
+          <li><a href="real-estate.html">Real Estate &amp; Interiors</a></li>
+          <li><a href="opportunities.html">Investment &amp; Joint Ventures</a></li>
+          <li><a href="services.html">Corporate &amp; Educational</a></li>
+          <li><a href="contact.html">Contact &amp; Inquiries</a></li>
         </ul>
       </div>
     </div>
@@ -1472,11 +1598,19 @@
       }
     });
 
-    // Mobile Menu Toggle
+    // Mobile Menu Toggle + Close on Link Click
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
     menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+      const isOpen = navMenu.classList.toggle('open');
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.textContent = '☰';
+      });
     });
 
     // 2. Custom Magnetic Cursor + Hover Text Morph
@@ -1569,7 +1703,7 @@
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.isGold ? 'rgba(255, 199, 0, 0.75)' : 'rgba(220, 50, 55, 0.75)';
+        ctx.fillStyle = this.isGold ? 'rgba(255, 199, 0, 0.78)' : 'rgba(220, 50, 55, 0.78)';
         ctx.fill();
       }
     }
@@ -1637,7 +1771,6 @@
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
 
-          // Trigger stat counter if present
           entry.target.querySelectorAll('[data-target]').forEach((counter) => {
             if (counter.dataset.counted) return;
             counter.dataset.counted = 'true';
