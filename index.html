@@ -472,17 +472,20 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       padding: 17px 32px;
       background: var(--crimson);
       color: var(--gold);
       border: 1.5px solid var(--crimson);
       text-decoration: none;
+      font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       overflow: hidden;
+      cursor: pointer;
       transition: all 0.35s ease;
       box-shadow: 0 10px 26px rgba(139, 30, 34, 0.32);
     }
@@ -937,8 +940,8 @@
       box-shadow: 0 0 18px var(--gold-glow);
     }
 
-    /* SECTION 04: REAL ESTATE FLAGSHIP SPOTLIGHT (SIGNATURE GOLD BAND) */
-    .realestate-feature {
+    /* SECTION 04: INTERACTIVE INQUIRY FORM (SIGNATURE GOLD BAND) */
+    .inquiry-section {
       background-color: var(--gold);
       color: var(--ink-dark);
       padding: 110px 6%;
@@ -947,7 +950,7 @@
       overflow: hidden;
     }
 
-    .realestate-feature::before {
+    .inquiry-section::before {
       content: '';
       position: absolute;
       inset: 0;
@@ -958,80 +961,54 @@
       pointer-events: none;
     }
 
-    .re-grid {
+    .inquiry-grid {
       position: relative;
       z-index: 2;
       max-width: 1320px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 56px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 60px;
       align-items: center;
     }
 
-    .re-image-frame {
-      position: relative;
-      overflow: hidden;
-      border: 2.5px solid var(--crimson);
-      box-shadow: 0 24px 55px rgba(94, 17, 20, 0.35);
+    .inquiry-info {
+      border-left: 3.5px solid var(--crimson);
+      padding-left: 28px;
     }
 
-    .re-image-frame img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .re-image-frame:hover img {
-      transform: scale(1.07);
-    }
-
-    .re-image-tag {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      background: var(--crimson);
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
-      padding: 10px 18px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .re-copy h2 {
+    .inquiry-info h2 {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.4vw, 2.9rem);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height: 1.14;
       margin-bottom: 20px;
       color: var(--ink-dark);
     }
 
-    .re-copy h2 span {
+    .inquiry-info h2 span {
+      display: block;
       color: var(--crimson);
       font-style: italic;
     }
 
-    .re-copy p {
+    .inquiry-info p {
       color: #24160E;
       font-size: 15.5px;
       line-height: 1.75;
       margin-bottom: 28px;
-      font-weight: 400;
     }
 
-    .re-pillars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 34px;
+    .inquiry-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .re-pillar {
-      padding: 14px 16px;
+    .inquiry-highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
       background: rgba(139, 30, 34, 0.12);
       border-left: 3.5px solid var(--crimson);
       font-size: 13px;
@@ -1040,10 +1017,146 @@
       transition: all 0.3s ease;
     }
 
-    .re-pillar:hover {
+    .inquiry-highlight-item:hover {
       background: var(--crimson);
-      transform: translateX(6px);
       color: var(--gold);
+      transform: translateX(6px);
+    }
+
+    /* Interactive Crimson Form Card on Gold Background */
+    .inquiry-card {
+      background: var(--crimson);
+      border: 2px solid var(--crimson-deep);
+      padding: 42px 38px;
+      box-shadow: 0 26px 60px rgba(94, 17, 20, 0.38);
+      position: relative;
+    }
+
+    .inquiry-card-header {
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 199, 0, 0.28);
+    }
+
+    .inquiry-card-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .inquiry-card-header p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 15px 16px;
+      background: var(--crimson-deep);
+      border: 1.5px solid rgba(255, 199, 0, 0.42);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+                        linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+      background-position: calc(100% - 20px) calc(50% - 2px),
+                           calc(100% - 14px) calc(50% - 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: var(--crimson-deep);
+      color: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(255, 199, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 18px 30px;
+      background: var(--gold);
+      color: var(--crimson-deep);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .form-submit-btn:hover {
+      background: var(--gold-bright);
+      box-shadow: 0 12px 30px rgba(255, 199, 0, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--crimson-deep);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .form-feedback.show {
+      display: block;
+      animation: fadeUp 0.4s ease forwards;
     }
 
     /* FOOTER (DEEP CRIMSON ENDING) */
@@ -1181,7 +1294,7 @@
         display: block;
       }
       .intro-grid,
-      .re-grid {
+      .inquiry-grid {
         grid-template-columns: 1fr;
         gap: 36px;
       }
@@ -1220,7 +1333,7 @@
       }
       .intro-gold-band,
       .activities-section,
-      .realestate-feature {
+      .inquiry-section {
         padding: 75px 5%;
       }
       .divisions-grid {
@@ -1233,10 +1346,10 @@
       .card-content {
         padding: 22px 20px;
       }
-      .re-image-frame img {
-        height: 290px;
+      .inquiry-card {
+        padding: 28px 22px;
       }
-      .re-pillars {
+      .form-grid {
         grid-template-columns: 1fr;
       }
       .footer-bottom {
@@ -1422,9 +1535,9 @@
           </div>
         </a>
 
-        <!-- 04 General Trading -->
-        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
-          <img src="images/generaltrading.jpg" alt="General Trading" class="card-bg" />
+        <!-- 04 Investment Opportunities (Swapped up from 07) -->
+        <a href="opportunities.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+          <img src="images/investment1.jpg" alt="Investment Opportunities" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
           <span class="card-corner tl"></span><span class="card-corner tr"></span>
@@ -1432,8 +1545,8 @@
           <div class="card-number">04</div>
           <div class="card-content">
             <div class="card-text">
-              <h3 class="card-title">General Trading</h3>
-              <p class="card-desc">Sourcing, supplier connections and commercial relationships across international markets.</p>
+              <h3 class="card-title">Investment Opportunities</h3>
+              <p class="card-desc">Connecting investing projects with worldwide profitable investing sourcing for worldwide investors.</p>
             </div>
             <div class="card-arrow-btn">↗</div>
           </div>
@@ -1473,9 +1586,9 @@
           </div>
         </a>
 
-        <!-- 07 Investment Opportunities -->
-        <a href="opportunities.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
-          <img src="images/investment1.jpg" alt="Investment Opportunities" class="card-bg" />
+        <!-- 07 General Trading (Swapped down from 04) -->
+        <a href="services.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
+          <img src="images/generaltrading.jpg" alt="General Trading" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
           <span class="card-corner tl"></span><span class="card-corner tr"></span>
@@ -1483,16 +1596,16 @@
           <div class="card-number">07</div>
           <div class="card-content">
             <div class="card-text">
-              <h3 class="card-title">Investment Opportunities</h3>
-              <p class="card-desc">Selected projects, ventures and strategic opportunities, subject to due diligence.</p>
+              <h3 class="card-title">General Trading</h3>
+              <p class="card-desc">Sourcing, supplier connections and commercial relationships across international markets.</p>
             </div>
             <div class="card-arrow-btn">↗</div>
           </div>
         </a>
 
-        <!-- 08 Joint Ventures & Collaboration -->
+        <!-- 08 Partnership and Business -->
         <a href="partnerships.html" class="division-card tilt-card reveal" data-cursor="EXPLORE">
-          <img src="images/venture1.jpg" alt="Joint Ventures and Collaboration" class="card-bg" />
+          <img src="images/venture1.jpg" alt="Partnership and Business" class="card-bg" />
           <div class="card-vignette"></div>
           <div class="card-spotlight"></div>
           <span class="card-corner tl"></span><span class="card-corner tr"></span>
@@ -1500,8 +1613,8 @@
           <div class="card-number">08</div>
           <div class="card-content">
             <div class="card-text">
-              <h3 class="card-title">Joint Ventures &amp; Collaboration</h3>
-              <p class="card-desc">Partnership conversations that connect capability, market access and shared ambition.</p>
+              <h3 class="card-title">Partnership and Business</h3>
+              <p class="card-desc">To get in touch with us.</p>
             </div>
             <div class="card-arrow-btn">↗</div>
           </div>
@@ -1510,31 +1623,71 @@
     </div>
   </section>
 
-  <!-- SECTION 04: REAL ESTATE FLAGSHIP SPOTLIGHT (SIGNATURE GOLD) -->
-  <section class="realestate-feature" id="real-estate">
-    <div class="re-grid">
-      <div class="re-image-frame reveal" data-cursor="PROPERTY">
-        <img src="images/realestate1.jpg" alt="Onyx Prime Real Estate Portfolio" />
-        <div class="re-image-tag">FLAGSHIP DIVISION • REAL ESTATE</div>
-      </div>
-
-      <div class="re-copy reveal">
-        <div class="section-eyebrow crimson-eyebrow">04 / REAL ESTATE EXCELLENCE</div>
-        <h2>Strategic Property &amp; <span>Capital Growth.</span></h2>
+  <!-- SECTION 04: INQUIRY FORM (SIGNATURE GOLD BAND) -->
+  <section class="inquiry-section" id="inquiry">
+    <div class="inquiry-grid">
+      <div class="inquiry-info reveal">
+        <div class="section-eyebrow crimson-eyebrow">04 / DIRECT INQUIRY</div>
+        <h2>Start a Conversation <span>With Onyx Prime.</span></h2>
         <p>
-          At the core of Onyx Prime Group is a disciplined approach to high-value residential, commercial, and mixed-use real estate. We connect qualified investors, developers, and institutional partners with curated property assets positioned for long-term appreciation.
+          Select the division or opportunity you are interested in and share your details below. Our advisory team connects directly with qualified investors, property clients, and strategic partners worldwide.
         </p>
 
-        <div class="re-pillars">
-          <div class="re-pillar">Residential Developments</div>
-          <div class="re-pillar">Commercial &amp; Mixed-Use</div>
-          <div class="re-pillar">Cross-Border Acquisitions</div>
-          <div class="re-pillar">Turnkey Interior &amp; Fit-Out</div>
+        <div class="inquiry-highlights">
+          <div class="inquiry-highlight-item">01 • Real Estate &amp; Property Advisory</div>
+          <div class="inquiry-highlight-item">02 • Global Investment Sourcing</div>
+          <div class="inquiry-highlight-item">03 • Corporate, Educational &amp; Trade Solutions</div>
+          <div class="inquiry-highlight-item">04 • Partnership &amp; Business Collaboration</div>
+        </div>
+      </div>
+
+      <div class="inquiry-card reveal">
+        <div class="inquiry-card-header">
+          <h3>Submit an Inquiry</h3>
+          <p>Fill in your contact details and choose your preferred category.</p>
         </div>
 
-        <a href="real-estate.html" class="btn-crimson magnetic" data-cursor="PORTFOLIO">
-          Explore Real Estate Division <span class="btn-arrow">↗</span>
-        </a>
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inqName">Full Name *</label>
+              <input type="text" id="inqName" name="name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inqPhone">Phone Number *</label>
+              <input type="tel" id="inqPhone" name="phone" placeholder="+60 / +971 / International" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="inqEmail">Email Address *</label>
+              <input type="email" id="inqEmail" name="email" placeholder="you@company.com" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="inqCategory">Select Category *</label>
+              <select id="inqCategory" name="category" required>
+                <option value="" disabled selected>Choose the category you want to inquire about...</option>
+                <option value="Real Estate">01 — Real Estate</option>
+                <option value="Corporate Training">02 — Corporate Training</option>
+                <option value="Educational Consultation / Tours">03 — Educational Consultation / Tours</option>
+                <option value="Investment Opportunities">04 — Investment Opportunities</option>
+                <option value="Interior & Furnishing">05 — Interior &amp; Furnishing</option>
+                <option value="Gems & Jewelry">06 — Gems &amp; Jewelry</option>
+                <option value="General Trading">07 — General Trading</option>
+                <option value="Partnership and Business">08 — Partnership and Business</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <button type="submit" class="form-submit-btn magnetic" data-cursor="SEND">
+                Send Inquiry <span class="btn-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-feedback" id="formFeedback"></div>
+        </form>
       </div>
     </div>
   </section>
@@ -1566,8 +1719,8 @@
         <h4>Core Sectors</h4>
         <ul>
           <li><a href="real-estate.html">Real Estate &amp; Interiors</a></li>
-          <li><a href="opportunities.html">Investment &amp; Joint Ventures</a></li>
-          <li><a href="services.html">Corporate &amp; Educational</a></li>
+          <li><a href="opportunities.html">Investment Opportunities</a></li>
+          <li><a href="partnerships.html">Partnership &amp; Business</a></li>
           <li><a href="contact.html">Contact &amp; Inquiries</a></li>
         </ul>
       </div>
@@ -1792,6 +1945,20 @@
     }, { threshold: 0.14 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 7. Interactive Inquiry Form Handler
+    const inquiryForm = document.getElementById('inquiryForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const category = document.getElementById('inqCategory').value;
+
+      formFeedback.innerHTML = `<strong>Thank you, ${name}.</strong> Your inquiry regarding <strong>${category}</strong> has been received by Onyx Prime Group. Our team will contact you shortly.`;
+      formFeedback.classList.add('show');
+      inquiryForm.reset();
+    });
   </script>
 </body>
 </html>
