@@ -793,7 +793,7 @@
       </div>
 
       <div class="results-meta">
-        <span id="resultsCount">Showing 0 Properties</span>
+        <span id="resultsCount">Loading Properties...</span>
         <span>ONYX PRIME PORTFOLIO</span>
       </div>
 
@@ -842,8 +842,8 @@
   </footer>
 
   <script>
-    // 1. Property Data Array — Add or update any listings here!
-    const properties = [
+    // Fallback list used only if properties.json cannot be fetched yet
+    const fallbackProperties = [
       {
         title: "The Valley by Emaar",
         developer: "EMAAR",
@@ -880,6 +880,8 @@
       }
     ];
 
+    let properties = [...fallbackProperties];
+
     const propertiesList = document.getElementById('propertiesList');
     const searchInput = document.getElementById('searchInput');
     const sortSelect = document.getElementById('sortSelect');
@@ -891,29 +893,29 @@
 
       let filtered = properties.filter((p) => {
         return (
-          p.title.toLowerCase().includes(query) ||
-          p.location.toLowerCase().includes(query) ||
-          p.developer.toLowerCase().includes(query) ||
-          p.type.toLowerCase().includes(query) ||
-          p.status.toLowerCase().includes(query)
+          (p.title || '').toLowerCase().includes(query) ||
+          (p.location || '').toLowerCase().includes(query) ||
+          (p.developer || '').toLowerCase().includes(query) ||
+          (p.type || '').toLowerCase().includes(query) ||
+          (p.status || '').toLowerCase().includes(query)
         );
       });
 
       switch (sortBy) {
         case 'location':
-          filtered.sort((a, b) => a.location.localeCompare(b.location));
+          filtered.sort((a, b) => (a.location || '').localeCompare(b.location || ''));
           break;
         case 'bedrooms':
-          filtered.sort((a, b) => a.bedrooms - b.bedrooms);
+          filtered.sort((a, b) => (Number(a.bedrooms) || 0) - (Number(b.bedrooms) || 0));
           break;
         case 'price-asc':
-          filtered.sort((a, b) => a.priceValue - b.priceValue);
+          filtered.sort((a, b) => (Number(a.priceValue) || 999999999) - (Number(b.priceValue) || 999999999));
           break;
         case 'price-desc':
-          filtered.sort((a, b) => b.priceValue - a.priceValue);
+          filtered.sort((a, b) => (Number(b.priceValue) || 0) - (Number(a.priceValue) || 0));
           break;
         case 'handover':
-          filtered.sort((a, b) => a.handoverYear - b.handoverYear);
+          filtered.sort((a, b) => (Number(a.handoverYear) || 9999) - (Number(b.handoverYear) || 9999));
           break;
         case 'offplan':
           filtered.sort((a, b) => (a.status === 'Off-Plan' ? -1 : 1));
@@ -987,9 +989,23 @@
       }).join('');
     }
 
+    async function loadPropertiesFromJson() {
+      try {
+        const res = await fetch('properties.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Failed to load properties.json');
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          properties = data;
+        }
+      } catch (err) {
+        console.warn('Using fallback properties:', err);
+      }
+      renderProperties();
+    }
+
     searchInput.addEventListener('input', renderProperties);
     sortSelect.addEventListener('change', renderProperties);
-    renderProperties();
+    loadPropertiesFromJson();
 
     // 2. Scroll Progress & Sticky Navbar
     const scrollProgress = document.getElementById('scrollProgress');
