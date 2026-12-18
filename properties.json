@@ -1070,7 +1070,7 @@
     "status": "Ready",
     "image": "images/W Residences building 2.jpg"
   },
-  {
+{
     "title": "Ellington Beach House series 03",
     "developer": "ELLINGTON",
     "location": "Palm Jumeirah",
@@ -1323,7 +1323,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2028,
     "status": "Off-Plan",
-    "image": "images/realestate1.jpg"
+    "image": "images/Solaya building 1.jpg"
   },
   {
     "title": "Bluewaters Residences building 10 series 06",
@@ -1340,7 +1340,7 @@
     "handover": "Ready",
     "handoverYear": 2026,
     "status": "Ready",
-    "image": "images/realestate1.jpg"
+    "image": "images/Bluewaters Residences building.jpg"
   },
   {
     "title": "Mamsha Gardens series 03",
@@ -1357,7 +1357,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2028,
     "status": "Off-Plan",
-    "image": "images/realestate1.jpg"
+    "image": "images/Mamsha Gardens series 03.jpg"
   },
   {
     "title": "W Residences building 5 series 01",
@@ -1391,7 +1391,7 @@
     "handover": "Ready",
     "handoverYear": 2026,
     "status": "Ready",
-    "image": "images/realestate1.jpg"
+    "image": "images/Serenia living Tower 4.jpg"
   },
   {
     "title": "Baccarat Hotel & Residences series 01 (45,000,000)",
@@ -1408,7 +1408,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2027,
     "status": "Off-Plan",
-    "image": "images/Baccarat Hotel& Residences.jpg"
+    "image": "images/Baccarat Hotel& Residences series 01.jpg"
   },
   {
     "title": "Baccarat Hotel & Residences series 01 (43,000,000)",
@@ -1425,7 +1425,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2027,
     "status": "Off-Plan",
-    "image": "images/Baccarat Hotel& Residences.jpg"
+    "image": "images/Baccarat Hotel& Residences series 01.jpg"
   },
   {
     "title": "Solaya building 1 series 03",
@@ -1442,7 +1442,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2028,
     "status": "Off-Plan",
-    "image": "images/realestate1.jpg"
+    "image": "images/Solaya building 1.jpg"
   },
   {
     "title": "Solaya building 4 series 03",
@@ -1459,7 +1459,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2028,
     "status": "Off-Plan",
-    "image": "images/realestate1.jpg"
+    "image": "images/Solaya building 1.jpg"
   },
   {
     "title": "Solaya building 3 series 02",
@@ -1476,7 +1476,7 @@
     "handover": "Off-Plan",
     "handoverYear": 2028,
     "status": "Off-Plan",
-    "image": "images/realestate1.jpg"
+    "image": "images/Solaya building 1.jpg"
   },
   {
     "title": "Bluewaters Residences building 5 series 01",
@@ -1493,6 +1493,6 @@
     "handover": "Ready",
     "handoverYear": 2026,
     "status": "Ready",
-    "image": "images/realestate1.jpg"
+    "image": "images/Bluewaters Residences building 5.jpg"
   }
 ]
