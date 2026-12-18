@@ -633,6 +633,58 @@
       font-size: 15px;
     }
 
+    /* PAGINATION CONTROLS */
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 48px;
+    }
+
+    .page-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 46px;
+      height: 46px;
+      padding: 0 18px;
+      background: var(--crimson-deep);
+      color: var(--gold);
+      border: 1.5px solid rgba(255, 199, 0, 0.55);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--crimson-deep);
+      border-color: var(--gold);
+      box-shadow: 0 8px 22px rgba(255, 199, 0, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .page-btn.active {
+      background: var(--gold);
+      color: var(--crimson-deep);
+      border-color: var(--crimson-deep);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
     /* FOOTER */
     footer {
       background: var(--crimson-dark);
@@ -798,6 +850,7 @@
       </div>
 
       <div class="properties-list" id="propertiesList"></div>
+      <div class="pagination-bar" id="paginationBar" aria-label="Property pagination"></div>
     </div>
   </section>
 
@@ -880,14 +933,46 @@
       }
     ];
 
+    const PAGE_SIZE = 10;
     let properties = [...fallbackProperties];
+    let currentPage = 1;
 
     const propertiesList = document.getElementById('propertiesList');
+    const paginationBar = document.getElementById('paginationBar');
     const searchInput = document.getElementById('searchInput');
     const sortSelect = document.getElementById('sortSelect');
     const resultsCount = document.getElementById('resultsCount');
 
-    function renderProperties() {
+    function renderPagination(totalPages) {
+      if (totalPages <= 1) {
+        paginationBar.innerHTML = '';
+        return;
+      }
+
+      let buttons = `
+        <button type="button" class="page-btn magnetic" data-cursor="PREV" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>
+          ← Prev
+        </button>
+      `;
+
+      for (let i = 1; i <= totalPages; i++) {
+        buttons += `
+          <button type="button" class="page-btn magnetic ${i === currentPage ? 'active' : ''}" data-cursor="PAGE ${i}" data-page="${i}">
+            ${i}
+          </button>
+        `;
+      }
+
+      buttons += `
+        <button type="button" class="page-btn magnetic" data-cursor="NEXT" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>
+          Next →
+        </button>
+      `;
+
+      paginationBar.innerHTML = buttons;
+    }
+
+    function renderProperties(shouldScroll = false) {
       const query = searchInput.value.trim().toLowerCase();
       const sortBy = sortSelect.value;
 
@@ -925,14 +1010,23 @@
           break;
       }
 
-      resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'Property' : 'Properties'}`;
-
       if (filtered.length === 0) {
+        currentPage = 1;
+        resultsCount.textContent = 'Showing 0 Properties';
         propertiesList.innerHTML = `<div class="empty-state">No properties matched your search. Try a different location, project name, or developer.</div>`;
+        paginationBar.innerHTML = '';
         return;
       }
 
-      propertiesList.innerHTML = filtered.map((p) => {
+      const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIndex = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+
+      resultsCount.textContent = `Showing ${startIndex + 1}–${startIndex + pageItems.length} of ${filtered.length} Properties • Page ${currentPage} of ${totalPages}`;
+
+      propertiesList.innerHTML = pageItems.map((p) => {
         const contactUrl = `contact.html?property=${encodeURIComponent(p.title)}`;
         return `
           <article class="property-card">
@@ -987,6 +1081,13 @@
           </article>
         `;
       }).join('');
+
+      renderPagination(totalPages);
+
+      if (shouldScroll) {
+        const barTop = document.querySelector('.filter-bar').getBoundingClientRect().top + window.scrollY - 110;
+        window.scrollTo({ top: Math.max(0, barTop), behavior: 'smooth' });
+      }
     }
 
     async function loadPropertiesFromJson() {
@@ -1000,11 +1101,29 @@
       } catch (err) {
         console.warn('Using fallback properties:', err);
       }
-      renderProperties();
+      renderProperties(false);
     }
 
-    searchInput.addEventListener('input', renderProperties);
-    sortSelect.addEventListener('change', renderProperties);
+    searchInput.addEventListener('input', () => {
+      currentPage = 1;
+      renderProperties(false);
+    });
+
+    sortSelect.addEventListener('change', () => {
+      currentPage = 1;
+      renderProperties(false);
+    });
+
+    paginationBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.page-btn');
+      if (!btn || btn.disabled) return;
+      const targetPage = Number(btn.getAttribute('data-page'));
+      if (!Number.isNaN(targetPage) && targetPage !== currentPage) {
+        currentPage = targetPage;
+        renderProperties(true);
+      }
+    });
+
     loadPropertiesFromJson();
 
     // 2. Scroll Progress & Sticky Navbar
