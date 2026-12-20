@@ -2821,23 +2821,7 @@
     "status": "Off-Plan",
     "image": "images/The Watercrest.jpg"
   },
-  {
-    "title": "Residential Plot — Abu Dhabi",
-    "developer": "ON INQUIRY",
-    "location": "Abu Dhabi",
-    "type": "Plot · Community View",
-    "priceLabel": "AED 6,900,000",
-    "priceValue": 6900000,
-    "unitType": "Plot",
-    "bedrooms": 0,
-    "size": "5,059 Sq Ft",
-    "downPayment": "On Inquiry",
-    "paymentPlan": "On Inquiry",
-    "handover": "On Inquiry",
-    "handoverYear": 2026,
-    "status": "On Inquiry",
-    "image": "images/realestate1.jpg"
-  },
+ 
   {
     "title": "Nad Al Sheba Gardens by Meraas",
     "developer": "MERAAS",
