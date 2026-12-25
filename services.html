@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Onyx Prime Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141418;
+      --surface-2: #1c1c22;
+      --text: #f5f3ef;
+      --muted: #b7b2a8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --crimson: #8f1d24;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.12), transparent 42%),
+                  radial-gradient(circle at 88% 18%, rgba(143, 29, 36, 0.18), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover: none) {
+      body { cursor: auto; }
+      .cursor-ring, .cursor-dot { display: none; }
+    }
+
+    /* Magnetic Cursor */
+    .cursor-ring, .cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .cursor-ring {
+      width: 38px; height: 38px;
+      border: 1.5px solid rgba(212, 175, 55, 0.75);
+      background: rgba(212, 175, 55, 0.04);
+    }
+    .cursor-dot {
+      width: 7px; height: 7px;
+      background: var(--gold);
+    }
+    body.cursor-active .cursor-ring {
+      width: 62px; height: 62px;
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 11, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1280px; margin: 0 auto;
+      padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text); text-decoration: none; font-weight: 700;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+      position: relative; padding-bottom: 4px; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), #fff3c4); transition: width 0.28s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* Hero */
+    .hero {
+      max-width: 1280px; margin: 0 auto;
+      padding: 78px 24px 54px;
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      line-height: 1.03; margin-top: 18px; font-weight: 600;
+      background: linear-gradient(120deg, #fff 0%, #f5e2a3 48%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 760px; margin-top: 18px;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.75;
+    }
+
+    /* Programme Sections */
+    .programme {
+      max-width: 1280px; margin: 0 auto;
+      padding: 46px 24px 72px;
+    }
+    .bio-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(28, 28, 34, 0.92), rgba(20, 20, 24, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bio-card::before {
+      content: "";
+      position: absolute; inset: -1px;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.22), transparent 60%);
+      pointer-events: none;
+    }
+    .bio-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    .bio-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline;
+    }
+    .bio-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      color: var(--text);
+    }
+    .tag {
+      color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-left: 2px solid var(--gold); padding-left: 12px;
+    }
+    .bio-card p {
+      margin-top: 16px; color: var(--muted); line-height: 1.8; max-width: 960px;
+    }
+    .pillars {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+    }
+    .pillar {
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      font-size: 0.84rem; color: #ece7dc;
+    }
+
+    /* Continuous Sliding Marquee */
+    .marquee-wrap {
+      margin-top: 28px;
+      display: flex; flex-direction: column; gap: 16px;
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+    .marquee {
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    .marquee-track {
+      display: flex; gap: 16px; width: max-content;
+      animation: slideLeft 42s linear infinite;
+    }
+    .marquee.reverse .marquee-track {
+      animation: slideRight 48s linear infinite;
+    }
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes slideLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes slideRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .slide-card {
+      position: relative;
+      width: 310px; height: 210px; flex-shrink: 0;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .slide-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      border-color: var(--gold);
+      z-index: 2;
+    }
+    .slide-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s ease;
+    }
+    .slide-card:hover img { transform: scale(1.09); }
+    .slide-caption {
+      position: absolute; inset: auto 0 0;
+      padding: 26px 14px 12px;
+      background: linear-gradient(transparent, rgba(11, 11, 13, 0.88));
+      font-size: 0.82rem; color: var(--text);
+      opacity: 0.92;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* CTA Strip */
+    .cta-strip {
+      max-width: 1280px; margin: 12px auto 84px; padding: 0 24px;
+    }
+    .cta-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 32px 36px; border-radius: 22px;
+      background: linear-gradient(120deg, rgba(143, 29, 36, 0.32), rgba(212, 175, 55, 0.14));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .btn-gold {
+      display: inline-block; padding: 13px 26px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), #f3dc8d);
+      color: #111; font-weight: 700; text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(6, 6, 8, 0.92); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1000px, 94vw); max-height: 82vh;
+      border-radius: 16px; border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+    }
+    .lightbox-close {
+      position: fixed; top: 22px; right: 26px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="index.html">Onyx <span>Prime</span> Group</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="real-estate.html">Real Estate</a>
+        <a class="active" href="services.html">Services</a>
+        <a href="contact.html?service=Services%20Inquiry">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero reveal">
+    <div class="eyebrow">Global Advisory &amp; Exchanges</div>
+    <h1>Tailored Services, Delegations &amp; Global Pathways</h1>
+    <p>
+      Beyond prime real estate, Onyx Prime Group connects institutions, professionals, and students
+      with international training programmes, bilateral delegations, and overseas academic tours.
+    </p>
+  </section>
+
+  <!-- Section 1: Corporate Training & Delegation -->
+  <section class="programme reveal" id="delegations">
+    <div class="bio-card" data-tilt>
+      <div class="bio-top">
+        <h2>Corporate Training &amp; Delegation Programmes</h2>
+        <div class="tag">Zambia–Dubai Relationships in Action</div>
+      </div>
+      <p>
+        We organise tailored corporate training and international delegation programmes, providing
+        professionals and organisations with opportunities for industry exposure, knowledge exchange,
+        and professional development through structured training sessions, expert engagements, and
+        institutional visits—spanning both engineering and HR delegations.
+      </p>
+      <div class="pillars">
+        <span class="pillar">Engineering Exchange</span>
+        <span class="pillar">HR Leadership Delegation</span>
+        <span class="pillar">Institutional Visits</span>
+        <span class="pillar">Industry Exposure</span>
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee" id="delegationsTrackA"></div>
+      <div class="marquee reverse" id="delegationsTrackB"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Educational Consultation & International Tours -->
+  <section class="programme reveal" id="education">
+    <div class="bio-card" data-tilt>
+      <div class="bio-top">
+        <h2>Educational Consultation &amp; International Tours</h2>
+        <div class="tag">Expanding Horizons. Empowering Future Generations.</div>
+      </div>
+      <p>
+        Onyx Prime Group facilitates international educational opportunities by supporting students,
+        parents, and educational institutions in exploring academic pathways and global learning
+        experiences.
+      </p>
+      <p>
+        Through our international university network and institutional partnerships, we organise
+        educational tours, university visits, consultations, and student engagement programmes that
+        provide valuable insight into overseas education—from Zambia to Malaysia: exploring global
+        academic opportunities.
+      </p>
+      <div class="pillars">
+        <span class="pillar">Zambia → Malaysia Tours</span>
+        <span class="pillar">University Visits</span>
+        <span class="pillar">Student Consultations</span>
+        <span class="pillar">Academic Partnerships</span>
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee" id="educationTrackA"></div>
+      <div class="marquee reverse" id="educationTrackB"></div>
+    </div>
+  </section>
+
+  <section class="cta-strip reveal">
+    <div class="cta-box">
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;">Planning a Delegation or Student Tour?</h3>
+        <p style="color:var(--muted);margin-top:6px;">Request a custom itinerary, group briefing, or partnership deck.</p>
+      </div>
+      <a class="btn-gold" href="contact.html?service=Corporate%20Training%20%26%20Delegations">Book Consultation</a>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded gallery preview" />
+  </div>
+
+  <script>
+    // Magnetic cursor
+    const ring = document.getElementById("cursorRing");
+    const dot = document.getElementById("cursorDot");
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.left = mouseX + "px";
+      dot.style.top = mouseY + "px";
+    });
+    (function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      ring.style.left = ringX + "px";
+      ring.style.top = ringY + "px";
+      requestAnimationFrame(animateCursor);
+    })();
+
+    document.querySelectorAll("a, button, .slide-card").forEach((el) => {
+      el.addEventListener("mouseenter", () => document.body.classList.add("cursor-active"));
+      el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-active"));
+    });
+
+    // Spotlight + subtle 3D tilt on bio cards
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        const rx = ((y / r.height) - 0.5) * -5;
+        const ry = ((x / r.width) - 0.5) * 5;
+        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.classList.add("open");
+    }
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // Build infinite dual-direction tracks from services.json
+    function renderTrack(containerId, items) {
+      const container = document.getElementById(containerId);
+      const track = document.createElement("div");
+      track.className = "marquee-track";
+
+      const doubled = [...items, ...items];
+      doubled.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "slide-card";
+        card.innerHTML = `
+          <img src="${item.src}" alt="${item.caption || "Onyx Prime gallery"}" loading="lazy" />
+          <div class="slide-caption">${item.caption || ""}</div>
+        `;
+        card.addEventListener("click", () => openLightbox(item.src, item.caption || ""));
+        track.appendChild(card);
+      });
+
+      container.innerHTML = "";
+      container.appendChild(track);
+    }
+
+    fetch("services.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const del = data.delegations || [];
+        const edu = data.education || [];
+        const midDel = Math.ceil(del.length / 2);
+        const midEdu = Math.ceil(edu.length / 2);
+
+        renderTrack("delegationsTrackA", del.slice(0, midDel));
+        renderTrack("delegationsTrackB", del.slice(midDel));
+        renderTrack("educationTrackA", edu.slice(0, midEdu));
+        renderTrack("educationTrackB", edu.slice(midEdu));
+      })
+      .catch(() => {
+        document.getElementById("delegationsTrackA").innerHTML =
+          '<p style="color:var(--muted);padding:12px;">Add <code>services.json</code> to load sliding gallery photos.</p>';
+      });
+  </script>
+</body>
+</html>
