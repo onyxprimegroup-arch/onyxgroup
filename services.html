@@ -218,7 +218,7 @@
     }
     .btn-outline:hover { background: var(--crimson); box-shadow: 0 12px 32px rgba(139, 30, 34, 0.65); }
 
-    /* GOLD BAND — CORPORATE TRAINING & DELEGATIONS */
+    /* GOLD BAND */
     .band-gold {
       position: relative; background-color: var(--gold); color: var(--ink-dark);
       padding: 105px 0 110px; overflow: hidden;
@@ -231,7 +231,7 @@
       background-size: 48px 48px;
     }
 
-    /* CRIMSON BAND — EDUCATIONAL CONSULTATION & TOURS */
+    /* CRIMSON BAND */
     .band-crimson {
       position: relative; background-color: var(--crimson); color: var(--white);
       padding: 105px 0 115px; overflow: hidden;
@@ -277,21 +277,16 @@
     .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
     .bio-pill:hover { transform: translateY(-3px); }
 
-    /* CONTINUOUS SLIDING MARQUEE */
+    /* CONTINUOUS SLIDING MARQUEE (OPTIMIZED, NO TITLES) */
     .marquee-stack { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 2; }
 
-    .marquee {
-      overflow: hidden; width: 100%;
-      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-    }
+    .marquee { overflow: hidden; width: 100%; }
 
     .marquee-track {
       display: flex; gap: 20px; width: max-content;
-      animation: marqueeLeft 46s linear infinite;
-      will-change: transform;
+      animation: marqueeLeft 48s linear infinite;
     }
-    .marquee.reverse .marquee-track { animation: marqueeRight 52s linear infinite; }
+    .marquee.reverse .marquee-track { animation: marqueeRight 54s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
 
     @keyframes marqueeLeft {
@@ -307,30 +302,22 @@
       position: relative; width: 340px; height: 230px; flex-shrink: 0;
       overflow: hidden; background: var(--crimson-deep);
       border: 2px solid var(--crimson-deep);
-      box-shadow: 0 14px 32px rgba(45, 7, 9, 0.35);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 24px rgba(45, 7, 9, 0.3);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
     }
     .band-crimson .slide-tile { border-color: rgba(255, 199, 0, 0.45); }
 
     .slide-tile:hover {
-      transform: translateY(-8px) scale(1.03);
+      transform: translateY(-6px) scale(1.025);
       border-color: var(--gold);
-      box-shadow: 0 24px 48px rgba(45, 7, 9, 0.65), 0 0 24px var(--gold-glow);
       z-index: 5;
     }
 
     .slide-tile img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .slide-tile:hover img { transform: scale(1.1); }
-
-    .slide-label {
-      position: absolute; inset: auto 0 0; padding: 28px 14px 12px;
-      background: linear-gradient(transparent, rgba(45, 7, 9, 0.92));
-      color: var(--gold); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-    }
+    .slide-tile:hover img { transform: scale(1.07); }
 
     /* LIGHTBOX */
     .lightbox {
@@ -421,7 +408,6 @@
     </nav>
   </header>
 
-  <!-- HERO (CRIMSON + GOLD PARTICLES) -->
   <section class="hero">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-overlay"></div>
@@ -430,14 +416,14 @@
     <div class="hero-content">
       <div class="eyebrow">
         <span class="eyebrow-line"></span>
-        <span>SERVICES &amp; GLOBAL EXCHANGES</span>
+        <span>SERVICES &amp; GLOBAL PROGRAMMES</span>
       </div>
       <h1 class="hero-title">
-        <span class="line-white">Executive Delegations,</span>
-        <span class="line-gold">Training &amp; Global Tours.</span>
+        <span class="line-white">Corporate Training,</span>
+        <span class="line-gold">Delegations &amp; Global Tours.</span>
       </h1>
       <p class="hero-subtitle">
-        Cross-border institutional programmes, corporate exchanges, and international academic pathways engineered under Onyx Prime Group.
+        Structured professional development, institutional visits, and international academic pathways organised by Onyx Prime Group.
       </p>
       <div class="hero-buttons">
         <a href="#delegations" class="btn-primary magnetic" data-cursor="DELEGATIONS">Delegation Gallery ↗</a>
@@ -446,24 +432,20 @@
     </div>
   </section>
 
-  <!-- GOLD BAND: CORPORATE TRAINING & DELEGATION PROGRAMMES -->
   <section class="band-gold" id="delegations">
     <div class="band-inner reveal">
       <div class="bio-header">
         <div>
           <div class="section-eyebrow">01 / CORPORATE TRAINING &amp; DELEGATION PROGRAMMES</div>
-          <h2 class="bio-title">Zambia–Dubai <span>Relationships in Action</span></h2>
+          <h2 class="bio-title">Industry Exposure &amp; <span>Knowledge Exchange</span></h2>
         </div>
         <div class="bio-copy">
           <p>
             We organise tailored corporate training and international delegation programmes, providing professionals and organisations with opportunities for industry exposure, knowledge exchange, and professional development through structured training sessions, expert engagements, and institutional visits.
           </p>
-          <p>
-            Our delegations bring together engineering cohorts, HR leaders, and bilateral partners for technical briefings, site tours, and executive roundtables.
-          </p>
           <div class="bio-pills">
-            <span class="bio-pill">Engineers Exchange</span>
-            <span class="bio-pill">HR Group Delegation</span>
+            <span class="bio-pill">Structured Training</span>
+            <span class="bio-pill">Expert Engagements</span>
             <span class="bio-pill">Institutional Visits</span>
           </div>
         </div>
@@ -476,7 +458,6 @@
     </div>
   </section>
 
-  <!-- CRIMSON BAND: EDUCATIONAL CONSULTATION & INTERNATIONAL TOURS -->
   <section class="band-crimson" id="education">
     <div class="band-inner reveal">
       <div class="bio-header">
@@ -489,12 +470,12 @@
             Onyx Prime Group facilitates international educational opportunities by supporting students, parents, and educational institutions in exploring academic pathways and global learning experiences.
           </p>
           <p>
-            Through our international university network and institutional partnerships, we organise educational tours, university visits, consultations, and student engagement programmes that provide valuable insight into overseas education—from Zambia to Malaysia: exploring global academic opportunities.
+            Through our international university network and institutional partnerships, we organise educational tours, university visits, consultations, and student engagement programmes that provide valuable insight into overseas education.
           </p>
           <div class="bio-pills">
-            <span class="bio-pill">Zambia → Malaysia</span>
             <span class="bio-pill">University Visits</span>
-            <span class="bio-pill">Student Consultations</span>
+            <span class="bio-pill">Consultations</span>
+            <span class="bio-pill">Student Engagement</span>
           </div>
         </div>
       </div>
@@ -506,10 +487,9 @@
     </div>
   </section>
 
-  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-    <img id="lightboxImg" src="" alt="Expanded delegation photograph" />
+    <img id="lightboxImg" src="" alt="Expanded gallery photograph" />
   </div>
 
   <footer>
@@ -552,7 +532,7 @@
       const h = document.documentElement.scrollHeight - window.innerHeight;
       scrollProgress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
       navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
+    }, { passive: true });
 
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
@@ -570,7 +550,7 @@
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX; mouseY = e.clientY;
       cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px';
-    });
+    }, { passive: true });
     (function loopCursor() {
       ringX += (mouseX - ringX) * 0.16; ringY += (mouseY - ringY) * 0.16;
       cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px';
@@ -599,16 +579,22 @@
       btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
     });
 
+    const heroSection = document.querySelector('.hero');
     const canvas = document.getElementById('hero-canvas');
     const ctx = canvas.getContext('2d');
-    const resizeCanvas = () => { canvas.width = innerWidth; canvas.height = document.querySelector('.hero').offsetHeight; };
+    const resizeCanvas = () => { canvas.width = innerWidth; canvas.height = heroSection.offsetHeight; };
     resizeCanvas();
     addEventListener('resize', resizeCanvas);
-    const pts = Array.from({ length: 55 }, () => ({
+
+    let heroVisible = true;
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(heroSection);
+
+    const pts = Array.from({ length: 50 }, () => ({
       x: Math.random() * canvas.width, y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, r: Math.random() * 2 + 1
     }));
     (function drawPts() {
+      if (!heroVisible) { requestAnimationFrame(drawPts); return; }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       pts.forEach((p, i) => {
         p.x += p.vx; p.y += p.vy;
@@ -646,7 +632,7 @@
         const tile = document.createElement('div');
         tile.className = 'slide-tile';
         tile.dataset.cursor = 'ZOOM';
-        tile.innerHTML = `<img src="${item.src}" alt="${item.caption || 'Onyx Prime'}" loading="lazy" /><div class="slide-label">${item.caption || ''}</div>`;
+        tile.innerHTML = `<img src="${item.src}" alt="Onyx Prime Group gallery" decoding="async" />`;
         tile.addEventListener('click', () => openLightbox(item.src));
         track.appendChild(tile);
       });
