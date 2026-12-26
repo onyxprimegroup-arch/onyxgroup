@@ -277,7 +277,7 @@
     .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
     .bio-pill:hover { transform: translateY(-3px); }
 
-    /* CONTINUOUS SLIDING MARQUEE (OPTIMIZED, NO TITLES) */
+    /* CONTINUOUS SLIDING MARQUEE (NO PAUSE, NO ZOOM ON HOVER) */
     .marquee-stack { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 2; }
 
     .marquee { overflow: hidden; width: 100%; }
@@ -287,7 +287,6 @@
       animation: marqueeLeft 48s linear infinite;
     }
     .marquee.reverse .marquee-track { animation: marqueeRight 54s linear infinite; }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
 
     @keyframes marqueeLeft {
       0% { transform: translate3d(0, 0, 0); }
@@ -303,37 +302,11 @@
       overflow: hidden; background: var(--crimson-deep);
       border: 2px solid var(--crimson-deep);
       box-shadow: 0 10px 24px rgba(45, 7, 9, 0.3);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
     }
     .band-crimson .slide-tile { border-color: rgba(255, 199, 0, 0.45); }
 
-    .slide-tile:hover {
-      transform: translateY(-6px) scale(1.025);
-      border-color: var(--gold);
-      z-index: 5;
-    }
-
     .slide-tile img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .slide-tile:hover img { transform: scale(1.07); }
-
-    /* LIGHTBOX */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 12000;
-      background: rgba(28, 4, 6, 0.92); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 24px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: min(1040px, 94vw); max-height: 84vh;
-      border: 2px solid var(--gold); box-shadow: 0 25px 75px rgba(0, 0, 0, 0.8);
-    }
-    .lightbox-close {
-      position: fixed; top: 24px; right: 28px; width: 46px; height: 46px;
-      background: var(--crimson); color: var(--gold); border: 1.5px solid var(--gold);
-      font-size: 22px; cursor: pointer;
     }
 
     /* FOOTER */
@@ -487,11 +460,6 @@
     </div>
   </section>
 
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-    <img id="lightboxImg" src="" alt="Expanded gallery photograph" />
-  </div>
-
   <footer>
     <div class="footer-top">
       <div class="footer-brand">
@@ -557,19 +525,16 @@
       requestAnimationFrame(loopCursor);
     })();
 
-    function bindCursor(scope = document) {
-      scope.querySelectorAll('[data-cursor], a, button, .slide-tile').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          cursorRing.textContent = el.getAttribute('data-cursor') || 'VIEW';
-          cursorRing.classList.add('hover-active'); cursorDot.classList.add('hover-active');
-        });
-        el.addEventListener('mouseleave', () => {
-          cursorRing.textContent = '';
-          cursorRing.classList.remove('hover-active'); cursorDot.classList.remove('hover-active');
-        });
+    document.querySelectorAll('[data-cursor], a, button').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursorRing.textContent = el.getAttribute('data-cursor') || 'VIEW';
+        cursorRing.classList.add('hover-active'); cursorDot.classList.add('hover-active');
       });
-    }
-    bindCursor();
+      el.addEventListener('mouseleave', () => {
+        cursorRing.textContent = '';
+        cursorRing.classList.remove('hover-active'); cursorDot.classList.remove('hover-active');
+      });
+    });
 
     document.querySelectorAll('.magnetic').forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
@@ -618,12 +583,6 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const openLightbox = (src) => { lightboxImg.src = src; lightbox.classList.add('open'); };
-    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-
     function renderMarquee(id, items) {
       const wrap = document.getElementById(id);
       const track = document.createElement('div');
@@ -631,13 +590,10 @@
       [...items, ...items].forEach((item) => {
         const tile = document.createElement('div');
         tile.className = 'slide-tile';
-        tile.dataset.cursor = 'ZOOM';
         tile.innerHTML = `<img src="${item.src}" alt="Onyx Prime Group gallery" decoding="async" />`;
-        tile.addEventListener('click', () => openLightbox(item.src));
         track.appendChild(tile);
       });
       wrap.replaceChildren(track);
-      bindCursor(wrap);
     }
 
     fetch('services.json')
