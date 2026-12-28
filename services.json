@@ -1,11 +1,8 @@
 {
   "delegations": [
-    { "src": "images/A7401718.jpg", "caption": "Zambia–Dubai Delegation Exchange" },
     { "src": "images/A7401852.jpg", "caption": "Institutional & Industry Briefing" },
     { "src": "images/A7401871.jpg", "caption": "Engineering & Digital Tech Session" },
     { "src": "images/A7401926.jpg", "caption": "Executive Roundtables in Dubai" },
-    { "src": "images/A7402001.jpg", "caption": "Corporate Delegation Group Portrait" },
-    { "src": "images/A7402019.jpg", "caption": "HR & Leadership Exchange" },
     { "src": "images/A7402113.jpg", "caption": "Site Visit & Operations Tour" },
     { "src": "images/A7402151.jpg", "caption": "Cross-Border Partnership Forum" },
     { "src": "images/A7402165.jpg", "caption": "Delegation Networking Showcase" },
@@ -20,7 +17,6 @@
     { "src": "images/A7402478.jpg", "caption": "Campus & Faculty Walkthrough" },
     { "src": "images/A7402598.jpg", "caption": "Student Consultation Session" },
     { "src": "images/A7402634.jpg", "caption": "Global Learning Cohort" },
-    { "src": "images/A7402687.jpg", "caption": "University Partnership Visit" },
     { "src": "images/A7402711.jpg", "caption": "Lecture Hall & AI Showcase" },
     { "src": "images/A7403267.jpg", "caption": "International Student Delegation" },
     { "src": "images/IMG_4103.jpg", "caption": "Academic Exchange Moment" },
