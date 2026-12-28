@@ -221,7 +221,7 @@
     /* GOLD BAND */
     .band-gold {
       position: relative; background-color: var(--gold); color: var(--ink-dark);
-      padding: 105px 0 110px; overflow: hidden;
+      padding: 108px 0 116px; overflow: hidden;
     }
     .band-gold::before {
       content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -234,7 +234,7 @@
     /* CRIMSON BAND */
     .band-crimson {
       position: relative; background-color: var(--crimson); color: var(--white);
-      padding: 105px 0 115px; overflow: hidden;
+      padding: 108px 0 118px; overflow: hidden;
       border-top: 3px solid var(--crimson-deep);
     }
 
@@ -251,7 +251,7 @@
 
     .bio-header {
       display: grid; grid-template-columns: 0.95fr 1.35fr; gap: 48px; align-items: start;
-      margin-bottom: 48px;
+      margin-bottom: 54px;
     }
 
     .bio-title {
@@ -277,16 +277,57 @@
     .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
     .bio-pill:hover { transform: translateY(-3px); }
 
-    /* CONTINUOUS SLIDING MARQUEE (NO PAUSE, NO ZOOM ON HOVER) */
-    .marquee-stack { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 2; }
+    /* DEPTH-TIERED PARALLAX FILMSTRIP (NO PAUSE, NO ZOOM ON HOVER) */
+    .depth-stage {
+      position: relative;
+      width: 114%;
+      left: -7%;
+      padding: 18px 0 28px;
+      z-index: 2;
+    }
+    .band-gold .depth-stage { transform: rotate(-1.5deg); }
+    .band-crimson .depth-stage { transform: rotate(1.5deg); }
 
     .marquee { overflow: hidden; width: 100%; }
 
     .marquee-track {
-      display: flex; gap: 20px; width: max-content;
-      animation: marqueeLeft 48s linear infinite;
+      display: flex; align-items: center; gap: 20px; width: max-content;
+      animation: marqueeLeft 46s linear infinite;
     }
-    .marquee.reverse .marquee-track { animation: marqueeRight 54s linear infinite; }
+    .marquee.reverse .marquee-track { animation: marqueeRight 52s linear infinite; }
+
+    /* Back tier: slower, smaller, tinted depth layer */
+    .marquee.depth-back {
+      position: relative;
+      z-index: 1;
+      margin-bottom: -58px;
+      opacity: 0.62;
+      filter: saturate(0.75) contrast(0.95);
+    }
+    .marquee.depth-back .marquee-track {
+      animation-duration: 78s;
+      gap: 16px;
+    }
+    .marquee.depth-back .slide-tile {
+      width: 280px;
+      height: 184px;
+      border-width: 1.5px;
+      box-shadow: none;
+    }
+    .band-gold .marquee.depth-back .slide-tile::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(139, 30, 34, 0.24); pointer-events: none;
+    }
+    .band-crimson .marquee.depth-back .slide-tile::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255, 199, 0, 0.16); pointer-events: none;
+    }
+
+    /* Front tier: crisp foreground filmstrip */
+    .marquee.depth-front {
+      position: relative;
+      z-index: 2;
+    }
 
     @keyframes marqueeLeft {
       0% { transform: translate3d(0, 0, 0); }
@@ -298,12 +339,12 @@
     }
 
     .slide-tile {
-      position: relative; width: 340px; height: 230px; flex-shrink: 0;
+      position: relative; width: 350px; height: 236px; flex-shrink: 0;
       overflow: hidden; background: var(--crimson-deep);
       border: 2px solid var(--crimson-deep);
-      box-shadow: 0 10px 24px rgba(45, 7, 9, 0.3);
+      box-shadow: 0 14px 30px rgba(45, 7, 9, 0.36);
     }
-    .band-crimson .slide-tile { border-color: rgba(255, 199, 0, 0.45); }
+    .band-crimson .slide-tile { border-color: rgba(255, 199, 0, 0.52); }
 
     .slide-tile img {
       width: 100%; height: 100%; object-fit: cover; display: block;
@@ -351,6 +392,9 @@
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
+      .depth-stage { width: 124%; left: -12%; }
+      .marquee.depth-back { margin-bottom: -36px; }
+      .marquee.depth-back .slide-tile { width: 220px; height: 148px; }
       .slide-tile { width: 270px; height: 185px; }
     }
   </style>
@@ -425,9 +469,9 @@
       </div>
     </div>
 
-    <div class="marquee-stack">
-      <div class="marquee" id="delegationsTrackA"></div>
-      <div class="marquee reverse" id="delegationsTrackB"></div>
+    <div class="depth-stage">
+      <div class="marquee reverse depth-back" id="delegationsTrackB"></div>
+      <div class="marquee depth-front" id="delegationsTrackA"></div>
     </div>
   </section>
 
@@ -454,9 +498,9 @@
       </div>
     </div>
 
-    <div class="marquee-stack">
-      <div class="marquee" id="educationTrackA"></div>
-      <div class="marquee reverse" id="educationTrackB"></div>
+    <div class="depth-stage">
+      <div class="marquee reverse depth-back" id="educationTrackB"></div>
+      <div class="marquee depth-front" id="educationTrackA"></div>
     </div>
   </section>
 
