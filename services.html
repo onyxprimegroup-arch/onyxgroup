@@ -192,7 +192,7 @@
     .arrow-btn {
       width: 44px; height: 44px; display: grid; place-items: center;
       font-size: 18px; cursor: pointer;
-      background: rgba(61, 10, 12, 0.9); color: var(--gold);
+      background: rgba(61, 10, 12, 0.92); color: var(--gold);
       border: 1.5px solid var(--gold);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -228,19 +228,21 @@
       }
       nav.open { right: 0; }
       .menu-toggle { display: block; }
-      .split-deck, .footer-top { grid-template-columns: 1fr; gap: 28px; }
-      .band-crimson .split-deck .deck-media { order: 0; }
+      .split-deck, .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .band-crimson .split-deck .deck-media,
+      .band-gold .split-deck .deck-media { order: 2; }
     }
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
+      .band-gold, .band-crimson { padding: 60px 5% 92px; }
       .frame-box { aspect-ratio: 4 / 3; max-height: none; }
       .frame-arrows {
         position: static;
         justify-content: flex-end;
         margin-top: 12px;
       }
-      .arrow-btn { width: 44px; height: 44px; }
+      .arrow-btn { width: 48px; height: 48px; font-size: 20px; }
     }
   </style>
 </head>
@@ -301,10 +303,10 @@
       <div class="deck-media">
         <div class="frame-box">
           <img id="delegationsImg" src="" alt="Onyx Prime Group corporate delegation photograph" decoding="async" />
-          <div class="frame-arrows">
-            <button class="arrow-btn" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
-            <button class="arrow-btn" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
-          </div>
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
         </div>
       </div>
     </div>
@@ -315,10 +317,10 @@
       <div class="deck-media">
         <div class="frame-box">
           <img id="educationImg" src="" alt="Onyx Prime Group international education tour photograph" decoding="async" />
-          <div class="frame-arrows">
-            <button class="arrow-btn" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
-            <button class="arrow-btn" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
-          </div>
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
         </div>
       </div>
 
