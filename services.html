@@ -295,19 +295,15 @@
       .frame-box { aspect-ratio: 4 / 3; max-height: none; }
       .frame-arrows {
         position: static;
-        display: contents;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
       }
       .arrow-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
         font-size: 19px;
-        z-index: 3;
       }
-      .arrow-btn.prev { left: 10px; }
-      .arrow-btn.next { right: 10px; }
     }
   </style>
 </head>
@@ -368,10 +364,10 @@
       <div class="deck-media">
         <div class="frame-box">
           <img id="delegationsImg" src="" alt="Onyx Prime Group corporate delegation photograph" decoding="async" />
-          <div class="frame-arrows">
-            <button type="button" class="arrow-btn prev" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
-            <button type="button" class="arrow-btn next" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
-          </div>
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
         </div>
       </div>
     </div>
@@ -382,10 +378,10 @@
       <div class="deck-media">
         <div class="frame-box">
           <img id="educationImg" src="" alt="Onyx Prime Group international education tour photograph" decoding="async" />
-          <div class="frame-arrows">
-            <button type="button" class="arrow-btn prev" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
-            <button type="button" class="arrow-btn next" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
-          </div>
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
         </div>
       </div>
 
