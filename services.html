@@ -129,10 +129,12 @@
     .band-gold {
       background: var(--gold); color: var(--ink-dark); padding: 76px 6%;
       border-top: 3px solid var(--crimson);
+      scroll-margin-top: 84px;
     }
     .band-crimson {
       background: var(--crimson); color: var(--white); padding: 76px 6%;
       border-top: 3px solid var(--gold);
+      scroll-margin-top: 84px;
     }
 
     .split-deck {
@@ -161,7 +163,7 @@
     .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .bio-pill {
       padding: 7px 13px; font-size: 10.5px; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase;
+      letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
     }
     .band-gold .bio-pill { background: var(--crimson); color: var(--gold); }
     .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
@@ -233,7 +235,12 @@
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
       .frame-box { aspect-ratio: 4 / 3; max-height: none; }
-      .arrow-btn { width: 40px; height: 40px; }
+      .frame-arrows {
+        position: static;
+        justify-content: flex-end;
+        margin-top: 12px;
+      }
+      .arrow-btn { width: 44px; height: 44px; }
     }
   </style>
 </head>
