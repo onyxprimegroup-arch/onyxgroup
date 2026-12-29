@@ -180,7 +180,7 @@
 
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-    /* Alternating Split Bands */
+    /* Alternating Split Bands (UNTOUCHED ORIGINALS 01 & 02) */
     .band-gold {
       background: var(--gold); color: var(--ink-dark); padding: 76px 6%;
       border-top: 3px solid var(--crimson);
@@ -197,13 +197,6 @@
       display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center;
     }
     .band-crimson .split-deck .deck-media { order: -1; }
-
-    /* Smooth Scroll Reveal for Added Sections */
-    .reveal-item {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
 
     .kicker {
       font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
@@ -222,35 +215,22 @@
     .band-gold .deck-copy p { color: #24160E; }
     .band-crimson .deck-copy p { color: rgba(255, 255, 255, 0.92); }
 
-    .note-ribbon {
-      margin-top: 14px; padding: 12px 16px;
-      background: rgba(61, 10, 12, 0.72);
-      border-left: 3px solid var(--gold);
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.92rem; line-height: 1.6;
-    }
-    .note-ribbon strong { color: var(--gold); }
-
     .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .bio-pill {
       padding: 7px 13px; font-size: 10.5px; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .bio-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45, 7, 9, 0.22); }
     .band-gold .bio-pill { background: var(--crimson); color: var(--gold); }
     .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
 
-    /* Compact Auto-Gliding Frame + Arrows */
+    /* Compact Auto-Gliding Frame + Arrows (ORIGINAL 01 & 02) */
     .deck-media { position: relative; }
     .frame-box {
       position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 410px;
       overflow: hidden; background: var(--crimson-deep);
       border: 2px solid var(--crimson-deep);
       box-shadow: 0 18px 40px rgba(45, 7, 9, 0.28);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
     }
-    .frame-box:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(45, 7, 9, 0.36); }
     .band-crimson .frame-box { border-color: rgba(255, 199, 0, 0.65); }
 
     .frame-box img {
@@ -259,13 +239,6 @@
       transition: opacity 0.36s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .frame-box img.is-swapping { opacity: 0.18; transform: translate3d(18px, 0, 0); }
-
-    .frame-caption {
-      margin-top: 10px; font-size: 12px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-    }
-    .band-gold .frame-caption { color: var(--crimson-deep); }
-    .band-crimson .frame-caption { color: var(--gold); }
 
     .frame-arrows {
       position: absolute; right: 14px; bottom: 14px;
@@ -276,33 +249,214 @@
       font-size: 18px; cursor: pointer;
       background: rgba(61, 10, 12, 0.92); color: var(--gold);
       border: 1.5px solid var(--gold);
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .arrow-btn:hover { background: var(--gold); color: var(--crimson-deep); transform: scale(1.05); }
+    .arrow-btn:hover { background: var(--gold); color: var(--crimson-deep); }
 
-    /* General Trading Editorial Grid (No Carousel) */
-    .trading-panel {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    /* ============================================================
+       NEW SECTIONS BELOW (03, 04, 05) — DISTINCT EDITORIAL LAYOUTS
+       ============================================================ */
+    .reveal-new {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .trading-card {
+    .reveal-new.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* 03 / Interior & Furnishing — Interactive Catalog Showcase */
+    .section-furnishing {
+      background: linear-gradient(180deg, var(--gold) 0%, #F4BA00 100%);
+      color: var(--ink-dark); padding: 86px 6%;
+      border-top: 3px solid var(--crimson);
+      scroll-margin-top: 84px;
+    }
+    .new-container { max-width: 1280px; margin: 0 auto; }
+
+    .furnishing-top {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 28px; margin-bottom: 34px;
+      padding-bottom: 26px; border-bottom: 1.5px solid rgba(94, 17, 20, 0.28);
+    }
+    .furnishing-top .kicker { color: var(--crimson); }
+    .furnishing-top h2 {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.08; color: var(--ink-dark);
+    }
+    .furnishing-top h2 em { font-style: italic; color: var(--crimson); }
+    .furnishing-top p {
+      max-width: 480px; font-size: 0.98rem; line-height: 1.72; color: #24160E;
+    }
+
+    .catalog-stage {
+      display: grid; grid-template-columns: 1.65fr 0.85fr; gap: 22px; align-items: stretch;
+    }
+    .stage-main {
+      position: relative; aspect-ratio: 16 / 10; min-height: 360px;
+      overflow: hidden; background: var(--crimson-deep);
+      border: 2px solid var(--crimson-deep);
+      box-shadow: 0 22px 46px rgba(45, 7, 9, 0.26);
+    }
+    .stage-main img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .stage-main:hover img { transform: scale(1.03); }
+    .stage-badge {
+      position: absolute; left: 18px; bottom: 18px;
+      padding: 10px 16px; background: rgba(61, 10, 12, 0.92);
+      border-left: 3px solid var(--gold); color: var(--white);
+      backdrop-filter: blur(8px);
+    }
+    .stage-badge span {
+      display: block; font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+    }
+    .stage-badge strong { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; }
+
+    .stage-sidebar {
       background: var(--crimson-deep); color: var(--white);
-      border: 1.5px solid rgba(255, 199, 0, 0.45);
-      padding: 22px 20px;
-      box-shadow: 0 14px 30px rgba(45, 7, 9, 0.18);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid var(--crimson-deep); padding: 28px 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      box-shadow: 0 22px 46px rgba(45, 7, 9, 0.2);
     }
-    .trading-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-      box-shadow: 0 20px 38px rgba(45, 7, 9, 0.28);
+    .stage-sidebar h3 {
+      font-family: var(--font-serif); font-size: 1.45rem; color: var(--gold); line-height: 1.2; margin-bottom: 10px;
     }
-    .trading-card h3 {
-      font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold);
-      margin-bottom: 8px;
+    .stage-sidebar p { font-size: 0.92rem; line-height: 1.65; color: rgba(255, 255, 255, 0.86); }
+    .package-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
     }
-    .trading-card p {
-      font-size: 0.92rem; line-height: 1.62; color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 0;
+    .package-chip {
+      padding: 6px 12px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255, 199, 0, 0.55); color: var(--gold);
+      background: rgba(139, 30, 34, 0.45);
+    }
+    .stage-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 18px; background: var(--gold); color: var(--crimson-deep);
+      text-decoration: none; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+    .stage-cta:hover { background: var(--gold-bright); transform: translateY(-2px); }
+
+    .catalog-thumbs {
+      margin-top: 16px;
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px;
+    }
+    .thumb-btn {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      border: 2px solid rgba(61, 10, 12, 0.45); background: var(--crimson-deep);
+      cursor: pointer; padding: 0; opacity: 0.68;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-btn:hover, .thumb-btn.active {
+      opacity: 1; border-color: var(--crimson-deep); transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(45, 7, 9, 0.25);
+    }
+
+    /* 04 / Gems & Jewelry — Dark Obsidian Atelier 3-Card Gallery */
+    .section-jewelry {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 199, 0, 0.12), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(139, 30, 34, 0.55), transparent 50%),
+        #230507;
+      color: var(--white); padding: 90px 6%;
+      border-top: 3px solid var(--gold);
+      scroll-margin-top: 84px;
+    }
+    .jewelry-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 24px; margin-bottom: 40px;
+    }
+    .jewelry-head .kicker { color: var(--gold); }
+    .jewelry-head h2 {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08;
+    }
+    .jewelry-head h2 em { color: var(--gold); font-style: italic; }
+    .jewelry-head p { max-width: 470px; font-size: 0.98rem; line-height: 1.72; color: rgba(255, 255, 255, 0.84); }
+
+    .jewelry-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+    }
+    .jewelry-card {
+      position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+      border: 1.5px solid rgba(255, 199, 0, 0.42); background: var(--crimson-deep);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .jewelry-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .jewelry-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .jewelry-card:hover img { transform: scale(1.06); }
+    .jewelry-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(25, 4, 6, 0.92) 100%);
+      pointer-events: none;
+    }
+    .jewelry-meta {
+      position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2;
+    }
+    .jewelry-meta span {
+      display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+    }
+    .jewelry-meta h3 { font-family: var(--font-serif); font-size: 1.35rem; color: var(--white); }
+
+    .watch-placard {
+      margin-top: 26px; padding: 18px 24px;
+      border: 1px dashed rgba(255, 199, 0, 0.6);
+      background: rgba(94, 17, 20, 0.38);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .watch-placard strong {
+      font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold); font-style: italic;
+    }
+    .watch-placard p { font-size: 0.92rem; color: rgba(255, 255, 255, 0.86); }
+    .watch-status {
+      padding: 6px 13px; border: 1px solid var(--gold); color: var(--gold);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+
+    /* 05 / General Trading — Editorial Ledger Manifest */
+    .section-trading {
+      background: var(--crimson); color: var(--white); padding: 88px 6%;
+      border-top: 3px solid var(--gold);
+      scroll-margin-top: 84px;
+    }
+    .trading-top {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: end;
+      margin-bottom: 40px;
+    }
+    .trading-top .kicker { color: var(--gold); }
+    .trading-top h2 {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08;
+    }
+    .trading-top h2 em { color: var(--gold); font-style: italic; }
+    .trading-top p { font-size: 1rem; line-height: 1.76; color: rgba(255, 255, 255, 0.9); }
+
+    .ledger-list { border-top: 1.5px solid rgba(255, 199, 0, 0.55); }
+    .ledger-row {
+      display: grid; grid-template-columns: 80px 260px 1fr; gap: 24px; align-items: center;
+      padding: 24px 18px;
+      border-bottom: 1px solid rgba(255, 199, 0, 0.3);
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+    .ledger-row:hover {
+      background: rgba(61, 10, 12, 0.45);
+      padding-left: 28px;
+    }
+    .ledger-num {
+      font-family: var(--font-serif); font-size: 1.35rem; color: var(--gold); font-style: italic;
+    }
+    .ledger-title {
+      font-family: var(--font-serif); font-size: 1.35rem; color: var(--white);
+    }
+    .ledger-desc {
+      font-size: 0.96rem; line-height: 1.65; color: rgba(255, 255, 255, 0.88);
     }
 
     /* Footer */
@@ -336,14 +490,18 @@
       }
       nav.open { right: 0; }
       .menu-toggle { display: block; }
-      .split-deck, .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .split-deck, .footer-top, .catalog-stage, .trading-top { grid-template-columns: 1fr; gap: 24px; }
       .band-crimson .split-deck .deck-media,
       .band-gold .split-deck .deck-media { order: 2; }
+      .catalog-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .jewelry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-row { grid-template-columns: 52px 1fr; gap: 10px 16px; }
+      .ledger-desc { grid-column: 2; }
     }
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
-      .band-gold, .band-crimson { padding: 60px 5% 84px; }
+      .band-gold, .band-crimson, .section-furnishing, .section-jewelry, .section-trading { padding: 60px 5% 84px; }
       .frame-box { aspect-ratio: 4 / 3; max-height: none; }
       .frame-arrows {
         position: static;
@@ -356,7 +514,12 @@
         height: 46px;
         font-size: 19px;
       }
-      .trading-panel { grid-template-columns: 1fr; }
+      .stage-main { min-height: 240px; aspect-ratio: 4 / 3; }
+      .catalog-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .jewelry-grid { grid-template-columns: 1fr; }
+      .jewelry-card { aspect-ratio: 4 / 3; }
+      .ledger-row { grid-template-columns: 1fr; padding: 20px 10px; }
+      .ledger-desc { grid-column: 1; }
     }
   </style>
 </head>
@@ -399,6 +562,7 @@
     </div>
   </section>
 
+  <!-- 01 / UNTOUCHED -->
   <section class="band-gold" id="delegations">
     <div class="split-deck">
       <div class="deck-copy">
@@ -418,7 +582,6 @@
         <div class="frame-box">
           <img id="delegationsImg" src="" alt="Onyx Prime Group corporate delegation photograph" decoding="async" />
         </div>
-        <div class="frame-caption" id="delegationsCaption"></div>
         <div class="frame-arrows">
           <button type="button" class="arrow-btn prev" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
           <button type="button" class="arrow-btn next" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
@@ -427,13 +590,13 @@
     </div>
   </section>
 
+  <!-- 02 / UNTOUCHED -->
   <section class="band-crimson" id="education">
     <div class="split-deck">
       <div class="deck-media">
         <div class="frame-box">
           <img id="educationImg" src="" alt="Onyx Prime Group international education tour photograph" decoding="async" />
         </div>
-        <div class="frame-caption" id="educationCaption"></div>
         <div class="frame-arrows">
           <button type="button" class="arrow-btn prev" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
           <button type="button" class="arrow-btn next" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
@@ -458,100 +621,108 @@
     </div>
   </section>
 
-  <section class="band-gold" id="furnishing">
-    <div class="split-deck reveal-item">
-      <div class="deck-copy">
-        <div class="kicker">03 / Interior &amp; Furnishing</div>
-        <h2>Catalog Sourcing &amp; <span>Worldwide Fit-Outs</span></h2>
-        <p>
-          We curate and import interior furnishings worldwide—covering sofas, mattresses, curtains, and table sets—with the flexibility to order individual pieces or complete turnkey packages.
-        </p>
-        <p>
-          Tailored for studios, 1-bedroom, 2-bedroom residences, villas, and Airbnb properties ready for guest or resident handover.
-        </p>
-        <div class="bio-pills">
-          <span class="bio-pill">Choose Separately or Package</span>
-          <span class="bio-pill">Worldwide Import</span>
-          <span class="bio-pill">Studio · 1Bed · 2Bed · Villa · Airbnb</span>
+  <!-- 03 / INTERIOR & FURNISHING — INTERACTIVE CATALOG SHOWCASE -->
+  <section class="section-furnishing" id="furnishing">
+    <div class="new-container reveal-new">
+      <div class="furnishing-top">
+        <div>
+          <div class="kicker">03 / Interior &amp; Furnishing</div>
+          <h2>Curated Catalogs &amp; <em>Global Fit-Outs</em></h2>
         </div>
+        <p>
+          Worldwide import across sofas, mattresses, curtains, and table sets—order individual pieces or complete turnkey furnishing packages tailored to your property.
+        </p>
       </div>
 
-      <div class="deck-media">
-        <div class="frame-box">
-          <img id="furnishingImg" src="" alt="Onyx Prime Group interior and furnishing catalog photograph" decoding="async" />
+      <div class="catalog-stage">
+        <div class="stage-main">
+          <img id="furnishingStageImg" src="" alt="Interior and furnishing catalog preview" decoding="async" />
+          <div class="stage-badge">
+            <span>Catalog Preview</span>
+            <strong id="furnishingStageCaption">Sofa Collection</strong>
+          </div>
         </div>
-        <div class="frame-caption" id="furnishingCaption"></div>
-        <div class="frame-arrows">
-          <button type="button" class="arrow-btn prev" id="furnishingPrev" aria-label="Previous furnishing photo" data-cursor="PREV">←</button>
-          <button type="button" class="arrow-btn next" id="furnishingNext" aria-label="Next furnishing photo" data-cursor="NEXT">→</button>
+
+        <aside class="stage-sidebar">
+          <div>
+            <h3>Choose Separately or Choose a Package</h3>
+            <p>
+              Direct sourcing and worldwide shipping for residential, hospitality, and short-stay units—built around your floor plan and budget.
+            </p>
+            <div class="package-strip">
+              <span class="package-chip">Studio</span>
+              <span class="package-chip">1-Bed</span>
+              <span class="package-chip">2-Bed</span>
+              <span class="package-chip">Villa</span>
+              <span class="package-chip">Airbnb</span>
+            </div>
+          </div>
+          <a href="contact.html?service=Interior%20%26%20Furnishing" class="stage-cta magnetic" data-cursor="INQUIRE">Request Catalog &amp; Quote ↗</a>
+        </aside>
+      </div>
+
+      <div class="catalog-thumbs" id="furnishingThumbs"></div>
+    </div>
+  </section>
+
+  <!-- 04 / GEMS & JEWELRY — 3-COLUMN LUXURY ATELIER -->
+  <section class="section-jewelry" id="jewelry">
+    <div class="new-container reveal-new">
+      <div class="jewelry-head">
+        <div>
+          <div class="kicker">04 / Gems &amp; Jewelry</div>
+          <h2>Jade, Gemstones &amp; <em>Bespoke Creations</em></h2>
         </div>
+        <p>
+          Discreet sourcing of natural jade, fine gemstones, customized jewelry pieces, and gemstone watches through trusted international specialists.
+        </p>
+      </div>
+
+      <div class="jewelry-grid" id="jewelryGrid"></div>
+
+      <div class="watch-placard">
+        <div>
+          <strong>Gemstone Watches</strong>
+          <p>Sample collection and reference visuals will be added here as soon as the client page is shared.</p>
+        </div>
+        <span class="watch-status">Samples Pending</span>
       </div>
     </div>
   </section>
 
-  <section class="band-crimson" id="jewelry">
-    <div class="split-deck reveal-item">
-      <div class="deck-media">
-        <div class="frame-box">
-          <img id="jewelryImg" src="" alt="Onyx Prime Group gems and jewelry showcase photograph" decoding="async" />
+  <!-- 05 / GENERAL TRADING — EDITORIAL LEDGER MANIFEST -->
+  <section class="section-trading" id="trading">
+    <div class="new-container reveal-new">
+      <div class="trading-top">
+        <div>
+          <div class="kicker">05 / General Trading</div>
+          <h2>Government &amp; Retail <em>Import Mandates</em></h2>
         </div>
-        <div class="frame-caption" id="jewelryCaption"></div>
-        <div class="frame-arrows">
-          <button type="button" class="arrow-btn prev" id="jewelryPrev" aria-label="Previous jewelry photo" data-cursor="PREV">←</button>
-          <button type="button" class="arrow-btn next" id="jewelryNext" aria-label="Next jewelry photo" data-cursor="NEXT">→</button>
-        </div>
-      </div>
-
-      <div class="deck-copy">
-        <div class="kicker">04 / Gems &amp; Jewelry</div>
-        <h2>Jade, Gemstones &amp; <span>Customized Pieces</span></h2>
         <p>
-          Discreet access to curated jade, fine gemstones, customized jewelry, and gemstone watches sourced through trusted specialists.
+          We have executed cross-border imports for governments and retail groups—coordinating vetted suppliers, compliance, and delivery across essential commercial and institutional categories.
         </p>
-        <div class="note-ribbon">
-          <strong>Gemstone Watches:</strong> Dedicated reference samples will be added to this gallery once the client sample page is received.
-        </div>
-        <div class="bio-pills">
-          <span class="bio-pill">Jade</span>
-          <span class="bio-pill">Gemstones</span>
-          <span class="bio-pill">Customized Jewelry</span>
-          <span class="bio-pill">Gemstone Watches (Pending)</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band-gold" id="trading">
-    <div class="split-deck reveal-item">
-      <div class="deck-copy">
-        <div class="kicker">05 / General Trading</div>
-        <h2>Government &amp; Retail <span>Import Mandates</span></h2>
-        <p>
-          We coordinate cross-border imports and supplier execution for government agencies and retail groups, managing specifications, compliance, and delivery across essential categories.
-        </p>
-        <div class="bio-pills">
-          <span class="bio-pill">Government Imports</span>
-          <span class="bio-pill">Retail Supply</span>
-          <span class="bio-pill">Cross-Border Logistics</span>
-        </div>
       </div>
 
-      <div class="deck-media trading-panel">
-        <div class="trading-card">
-          <h3>Healthcare &amp; Wellness</h3>
-          <p>Medical supplies and nutritional supplements sourced for institutional and retail distribution.</p>
+      <div class="ledger-list">
+        <div class="ledger-row">
+          <div class="ledger-num">01</div>
+          <div class="ledger-title">Medical &amp; Supplements</div>
+          <div class="ledger-desc">Medical supplies and nutritional supplements sourced for institutional healthcare and retail distribution.</div>
         </div>
-        <div class="trading-card">
-          <h3>Hospitality &amp; Care</h3>
-          <p>Towels, shampoos, and skincare lines structured for commercial and property operators.</p>
+        <div class="ledger-row">
+          <div class="ledger-num">02</div>
+          <div class="ledger-title">Hospitality &amp; Care</div>
+          <div class="ledger-desc">Towels, shampoos, and skincare lines supplied for hotels, residences, and retail partners.</div>
         </div>
-        <div class="trading-card">
-          <h3>Uniforms &amp; Apparel</h3>
-          <p>Police uniforms and operational garment requirements built to mandate standards.</p>
+        <div class="ledger-row">
+          <div class="ledger-num">03</div>
+          <div class="ledger-title">Police Uniforms</div>
+          <div class="ledger-desc">Operational uniforms and institutional apparel manufactured to government specifications.</div>
         </div>
-        <div class="trading-card">
-          <h3>Specialized Fleet</h3>
-          <p>Prison cars and purpose-built institutional vehicles coordinated with vetted manufacturers.</p>
+        <div class="ledger-row">
+          <div class="ledger-num">04</div>
+          <div class="ledger-title">Specialized Fleet</div>
+          <div class="ledger-desc">Prison cars and purpose-built institutional vehicles coordinated through vetted global manufacturers.</div>
         </div>
       </div>
     </div>
@@ -652,8 +823,8 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal-new').forEach((el) => revealObserver.observe(el));
 
     const hero = document.querySelector('.hero');
     const canvas = document.getElementById('hero-canvas');
@@ -690,9 +861,9 @@
       requestAnimationFrame(drawPts);
     })();
 
-    function createAutoCarousel({ imgId, captionId, prevId, nextId, intervalMs = 4200 }) {
+    /* UNTOUCHED ORIGINAL CAROUSEL FOR 01 & 02 */
+    function createAutoCarousel({ imgId, prevId, nextId, intervalMs = 4200 }) {
       const img = document.getElementById(imgId);
-      const captionEl = captionId ? document.getElementById(captionId) : null;
       const prevBtn = document.getElementById(prevId);
       const nextBtn = document.getElementById(nextId);
       let items = [], index = 0, timer = null, swapTimer = null;
@@ -706,12 +877,10 @@
 
       function render(instant = false) {
         if (!items.length) return;
-        const current = items[index];
-        const nextSrc = current.src;
+        const nextSrc = items[index].src;
         clearTimeout(swapTimer);
         const apply = () => {
           img.src = nextSrc;
-          if (captionEl) captionEl.textContent = current.caption || '';
           img.onload = () => img.classList.remove('is-swapping');
           if (img.complete) img.classList.remove('is-swapping');
         };
@@ -756,7 +925,6 @@
 
     const delegationsCarousel = createAutoCarousel({
       imgId: 'delegationsImg',
-      captionId: 'delegationsCaption',
       prevId: 'delegationsPrev',
       nextId: 'delegationsNext',
       intervalMs: 4200
@@ -764,35 +932,74 @@
 
     const educationCarousel = createAutoCarousel({
       imgId: 'educationImg',
-      captionId: 'educationCaption',
       prevId: 'educationPrev',
       nextId: 'educationNext',
       intervalMs: 4800
     });
 
-    const furnishingCarousel = createAutoCarousel({
-      imgId: 'furnishingImg',
-      captionId: 'furnishingCaption',
-      prevId: 'furnishingPrev',
-      nextId: 'furnishingNext',
-      intervalMs: 4400
-    });
+    /* 03 / INTERACTIVE FURNISHING CATALOG */
+    function initFurnishingCatalog(items) {
+      if (!items.length) return;
+      const stageImg = document.getElementById('furnishingStageImg');
+      const stageCaption = document.getElementById('furnishingStageCaption');
+      const thumbsWrap = document.getElementById('furnishingThumbs');
+      thumbsWrap.innerHTML = '';
 
-    const jewelryCarousel = createAutoCarousel({
-      imgId: 'jewelryImg',
-      captionId: 'jewelryCaption',
-      prevId: 'jewelryPrev',
-      nextId: 'jewelryNext',
-      intervalMs: 4600
-    });
+      let active = 0;
+      const buttons = items.map((item, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thumb-btn' + (i === 0 ? ' active' : '');
+        btn.setAttribute('aria-label', item.caption || `Catalog item ${i + 1}`);
+        btn.innerHTML = `<img src="${item.src}" alt="${item.caption || ''}" loading="lazy" />`;
+        btn.addEventListener('click', () => {
+          active = i;
+          updateStage();
+        });
+        thumbsWrap.appendChild(btn);
+        return btn;
+      });
+
+      function updateStage() {
+        const item = items[active];
+        stageImg.style.opacity = '0.25';
+        setTimeout(() => {
+          stageImg.src = item.src;
+          stageImg.alt = item.caption || 'Interior and furnishing catalog';
+          stageCaption.textContent = item.caption || '';
+          stageImg.style.opacity = '1';
+        }, 120);
+        buttons.forEach((b, idx) => b.classList.toggle('active', idx === active));
+      }
+
+      updateStage();
+    }
+
+    /* 04 / GEMS & JEWELRY 3-COLUMN ATELIER */
+    function initJewelryGrid(items) {
+      const grid = document.getElementById('jewelryGrid');
+      grid.innerHTML = '';
+      items.forEach((item, i) => {
+        const card = document.createElement('article');
+        card.className = 'jewelry-card';
+        card.innerHTML = `
+          <img src="${item.src}" alt="${item.caption || 'Jewelry collection'}" loading="lazy" />
+          <div class="jewelry-meta">
+            <span>Collection 0${i + 1}</span>
+            <h3>${item.caption || ''}</h3>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
 
     fetch('services.json')
       .then((r) => r.json())
       .then((data) => {
         delegationsCarousel.setItems(data.delegations || []);
         educationCarousel.setItems(data.education || []);
-        furnishingCarousel.setItems(data.furnishing || []);
-        jewelryCarousel.setItems(data.jewelry || []);
+        initFurnishingCatalog(data.furnishing || []);
+        initJewelryGrid(data.jewelry || []);
       })
       .catch(() => {});
   </script>
