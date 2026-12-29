@@ -296,10 +296,10 @@
       box-shadow: 0 22px 46px rgba(45, 7, 9, 0.26);
     }
     .stage-main img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      background: #1A0607;
+      transition: opacity 0.35s ease;
     }
-    .stage-main:hover img { transform: scale(1.03); }
     .stage-badge {
       position: absolute; left: 18px; bottom: 18px;
       padding: 10px 16px; background: rgba(61, 10, 12, 0.92);
@@ -346,11 +346,11 @@
     }
     .thumb-btn {
       position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-      border: 2px solid rgba(61, 10, 12, 0.45); background: var(--crimson-deep);
-      cursor: pointer; padding: 0; opacity: 0.68;
+      border: 2px solid rgba(61, 10, 12, 0.45); background: #1A0607;
+      cursor: pointer; padding: 0; opacity: 0.92;
       transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .thumb-btn:hover, .thumb-btn.active {
       opacity: 1; border-color: var(--crimson-deep); transform: translateY(-3px);
       box-shadow: 0 10px 20px rgba(45, 7, 9, 0.25);
@@ -382,19 +382,17 @@
     }
     .jewelry-card {
       position: relative; aspect-ratio: 4 / 5; overflow: hidden;
-      border: 1.5px solid rgba(255, 199, 0, 0.42); background: var(--crimson-deep);
+      border: 1.5px solid rgba(255, 199, 0, 0.42); background: #1A0607;
       box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
     }
     .jewelry-card:hover { transform: translateY(-6px); border-color: var(--gold); }
     .jewelry-card img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%; height: 100%; object-fit: contain; display: block;
     }
-    .jewelry-card:hover img { transform: scale(1.06); }
     .jewelry-card::after {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(25, 4, 6, 0.92) 100%);
+      background: linear-gradient(180deg, transparent 58%, rgba(25, 4, 6, 0.92) 100%);
       pointer-events: none;
     }
     .jewelry-meta {
@@ -421,7 +419,7 @@
       font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
     }
 
-    /* 05 / General Trading — Editorial Ledger Manifest */
+    /* 05 / General Trading — Editorial Ledger Manifest (UNTOUCHED) */
     .section-trading {
       background: var(--crimson); color: var(--white); padding: 88px 6%;
       border-top: 3px solid var(--gold);
@@ -690,7 +688,7 @@
     </div>
   </section>
 
-  <!-- 05 / GENERAL TRADING — EDITORIAL LEDGER MANIFEST -->
+  <!-- 05 / GENERAL TRADING — EDITORIAL LEDGER MANIFEST (UNTOUCHED) -->
   <section class="section-trading" id="trading">
     <div class="new-container reveal-new">
       <div class="trading-top">
@@ -951,7 +949,7 @@
         btn.type = 'button';
         btn.className = 'thumb-btn' + (i === 0 ? ' active' : '');
         btn.setAttribute('aria-label', item.caption || `Catalog item ${i + 1}`);
-        btn.innerHTML = `<img src="${item.src}" alt="${item.caption || ''}" loading="lazy" />`;
+        btn.innerHTML = `<img src="${item.src}" alt="${item.caption || ''}" decoding="async" />`;
         btn.addEventListener('click', () => {
           active = i;
           updateStage();
@@ -983,7 +981,7 @@
         const card = document.createElement('article');
         card.className = 'jewelry-card';
         card.innerHTML = `
-          <img src="${item.src}" alt="${item.caption || 'Jewelry collection'}" loading="lazy" />
+          <img src="${item.src}" alt="${item.caption || 'Jewelry collection'}" decoding="async" />
           <div class="jewelry-meta">
             <span>Collection 0${i + 1}</span>
             <h3>${item.caption || ''}</h3>
