@@ -198,6 +198,13 @@
     }
     .band-crimson .split-deck .deck-media { order: -1; }
 
+    /* Smooth Scroll Reveal for Added Sections */
+    .reveal-item {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+
     .kicker {
       font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
     }
@@ -215,11 +222,22 @@
     .band-gold .deck-copy p { color: #24160E; }
     .band-crimson .deck-copy p { color: rgba(255, 255, 255, 0.92); }
 
+    .note-ribbon {
+      margin-top: 14px; padding: 12px 16px;
+      background: rgba(61, 10, 12, 0.72);
+      border-left: 3px solid var(--gold);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.92rem; line-height: 1.6;
+    }
+    .note-ribbon strong { color: var(--gold); }
+
     .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .bio-pill {
       padding: 7px 13px; font-size: 10.5px; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .bio-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45, 7, 9, 0.22); }
     .band-gold .bio-pill { background: var(--crimson); color: var(--gold); }
     .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
 
@@ -230,7 +248,9 @@
       overflow: hidden; background: var(--crimson-deep);
       border: 2px solid var(--crimson-deep);
       box-shadow: 0 18px 40px rgba(45, 7, 9, 0.28);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
     }
+    .frame-box:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(45, 7, 9, 0.36); }
     .band-crimson .frame-box { border-color: rgba(255, 199, 0, 0.65); }
 
     .frame-box img {
@@ -239,6 +259,13 @@
       transition: opacity 0.36s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .frame-box img.is-swapping { opacity: 0.18; transform: translate3d(18px, 0, 0); }
+
+    .frame-caption {
+      margin-top: 10px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .band-gold .frame-caption { color: var(--crimson-deep); }
+    .band-crimson .frame-caption { color: var(--gold); }
 
     .frame-arrows {
       position: absolute; right: 14px; bottom: 14px;
@@ -249,9 +276,34 @@
       font-size: 18px; cursor: pointer;
       background: rgba(61, 10, 12, 0.92); color: var(--gold);
       border: 1.5px solid var(--gold);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .arrow-btn:hover { background: var(--gold); color: var(--crimson-deep); }
+    .arrow-btn:hover { background: var(--gold); color: var(--crimson-deep); transform: scale(1.05); }
+
+    /* General Trading Editorial Grid (No Carousel) */
+    .trading-panel {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .trading-card {
+      background: var(--crimson-deep); color: var(--white);
+      border: 1.5px solid rgba(255, 199, 0, 0.45);
+      padding: 22px 20px;
+      box-shadow: 0 14px 30px rgba(45, 7, 9, 0.18);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .trading-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 38px rgba(45, 7, 9, 0.28);
+    }
+    .trading-card h3 {
+      font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .trading-card p {
+      font-size: 0.92rem; line-height: 1.62; color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 0;
+    }
 
     /* Footer */
     footer {
@@ -304,6 +356,7 @@
         height: 46px;
         font-size: 19px;
       }
+      .trading-panel { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -365,6 +418,7 @@
         <div class="frame-box">
           <img id="delegationsImg" src="" alt="Onyx Prime Group corporate delegation photograph" decoding="async" />
         </div>
+        <div class="frame-caption" id="delegationsCaption"></div>
         <div class="frame-arrows">
           <button type="button" class="arrow-btn prev" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
           <button type="button" class="arrow-btn next" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
@@ -379,6 +433,7 @@
         <div class="frame-box">
           <img id="educationImg" src="" alt="Onyx Prime Group international education tour photograph" decoding="async" />
         </div>
+        <div class="frame-caption" id="educationCaption"></div>
         <div class="frame-arrows">
           <button type="button" class="arrow-btn prev" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
           <button type="button" class="arrow-btn next" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
@@ -398,6 +453,105 @@
           <span class="bio-pill">University Visits</span>
           <span class="bio-pill">Consultations</span>
           <span class="bio-pill">Student Engagement</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-gold" id="furnishing">
+    <div class="split-deck reveal-item">
+      <div class="deck-copy">
+        <div class="kicker">03 / Interior &amp; Furnishing</div>
+        <h2>Catalog Sourcing &amp; <span>Worldwide Fit-Outs</span></h2>
+        <p>
+          We curate and import interior furnishings worldwide—covering sofas, mattresses, curtains, and table sets—with the flexibility to order individual pieces or complete turnkey packages.
+        </p>
+        <p>
+          Tailored for studios, 1-bedroom, 2-bedroom residences, villas, and Airbnb properties ready for guest or resident handover.
+        </p>
+        <div class="bio-pills">
+          <span class="bio-pill">Choose Separately or Package</span>
+          <span class="bio-pill">Worldwide Import</span>
+          <span class="bio-pill">Studio · 1Bed · 2Bed · Villa · Airbnb</span>
+        </div>
+      </div>
+
+      <div class="deck-media">
+        <div class="frame-box">
+          <img id="furnishingImg" src="" alt="Onyx Prime Group interior and furnishing catalog photograph" decoding="async" />
+        </div>
+        <div class="frame-caption" id="furnishingCaption"></div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="furnishingPrev" aria-label="Previous furnishing photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="furnishingNext" aria-label="Next furnishing photo" data-cursor="NEXT">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-crimson" id="jewelry">
+    <div class="split-deck reveal-item">
+      <div class="deck-media">
+        <div class="frame-box">
+          <img id="jewelryImg" src="" alt="Onyx Prime Group gems and jewelry showcase photograph" decoding="async" />
+        </div>
+        <div class="frame-caption" id="jewelryCaption"></div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="jewelryPrev" aria-label="Previous jewelry photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="jewelryNext" aria-label="Next jewelry photo" data-cursor="NEXT">→</button>
+        </div>
+      </div>
+
+      <div class="deck-copy">
+        <div class="kicker">04 / Gems &amp; Jewelry</div>
+        <h2>Jade, Gemstones &amp; <span>Customized Pieces</span></h2>
+        <p>
+          Discreet access to curated jade, fine gemstones, customized jewelry, and gemstone watches sourced through trusted specialists.
+        </p>
+        <div class="note-ribbon">
+          <strong>Gemstone Watches:</strong> Dedicated reference samples will be added to this gallery once the client sample page is received.
+        </div>
+        <div class="bio-pills">
+          <span class="bio-pill">Jade</span>
+          <span class="bio-pill">Gemstones</span>
+          <span class="bio-pill">Customized Jewelry</span>
+          <span class="bio-pill">Gemstone Watches (Pending)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-gold" id="trading">
+    <div class="split-deck reveal-item">
+      <div class="deck-copy">
+        <div class="kicker">05 / General Trading</div>
+        <h2>Government &amp; Retail <span>Import Mandates</span></h2>
+        <p>
+          We coordinate cross-border imports and supplier execution for government agencies and retail groups, managing specifications, compliance, and delivery across essential categories.
+        </p>
+        <div class="bio-pills">
+          <span class="bio-pill">Government Imports</span>
+          <span class="bio-pill">Retail Supply</span>
+          <span class="bio-pill">Cross-Border Logistics</span>
+        </div>
+      </div>
+
+      <div class="deck-media trading-panel">
+        <div class="trading-card">
+          <h3>Healthcare &amp; Wellness</h3>
+          <p>Medical supplies and nutritional supplements sourced for institutional and retail distribution.</p>
+        </div>
+        <div class="trading-card">
+          <h3>Hospitality &amp; Care</h3>
+          <p>Towels, shampoos, and skincare lines structured for commercial and property operators.</p>
+        </div>
+        <div class="trading-card">
+          <h3>Uniforms &amp; Apparel</h3>
+          <p>Police uniforms and operational garment requirements built to mandate standards.</p>
+        </div>
+        <div class="trading-card">
+          <h3>Specialized Fleet</h3>
+          <p>Prison cars and purpose-built institutional vehicles coordinated with vetted manufacturers.</p>
         </div>
       </div>
     </div>
@@ -491,6 +645,16 @@
       btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
     });
 
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+
     const hero = document.querySelector('.hero');
     const canvas = document.getElementById('hero-canvas');
     const ctx = canvas.getContext('2d');
@@ -526,8 +690,9 @@
       requestAnimationFrame(drawPts);
     })();
 
-    function createAutoCarousel({ imgId, prevId, nextId, intervalMs = 4200 }) {
+    function createAutoCarousel({ imgId, captionId, prevId, nextId, intervalMs = 4200 }) {
       const img = document.getElementById(imgId);
+      const captionEl = captionId ? document.getElementById(captionId) : null;
       const prevBtn = document.getElementById(prevId);
       const nextBtn = document.getElementById(nextId);
       let items = [], index = 0, timer = null, swapTimer = null;
@@ -541,10 +706,12 @@
 
       function render(instant = false) {
         if (!items.length) return;
-        const nextSrc = items[index].src;
+        const current = items[index];
+        const nextSrc = current.src;
         clearTimeout(swapTimer);
         const apply = () => {
           img.src = nextSrc;
+          if (captionEl) captionEl.textContent = current.caption || '';
           img.onload = () => img.classList.remove('is-swapping');
           if (img.complete) img.classList.remove('is-swapping');
         };
@@ -589,6 +756,7 @@
 
     const delegationsCarousel = createAutoCarousel({
       imgId: 'delegationsImg',
+      captionId: 'delegationsCaption',
       prevId: 'delegationsPrev',
       nextId: 'delegationsNext',
       intervalMs: 4200
@@ -596,9 +764,26 @@
 
     const educationCarousel = createAutoCarousel({
       imgId: 'educationImg',
+      captionId: 'educationCaption',
       prevId: 'educationPrev',
       nextId: 'educationNext',
       intervalMs: 4800
+    });
+
+    const furnishingCarousel = createAutoCarousel({
+      imgId: 'furnishingImg',
+      captionId: 'furnishingCaption',
+      prevId: 'furnishingPrev',
+      nextId: 'furnishingNext',
+      intervalMs: 4400
+    });
+
+    const jewelryCarousel = createAutoCarousel({
+      imgId: 'jewelryImg',
+      captionId: 'jewelryCaption',
+      prevId: 'jewelryPrev',
+      nextId: 'jewelryNext',
+      intervalMs: 4600
     });
 
     fetch('services.json')
@@ -606,6 +791,8 @@
       .then((data) => {
         delegationsCarousel.setItems(data.delegations || []);
         educationCarousel.setItems(data.education || []);
+        furnishingCarousel.setItems(data.furnishing || []);
+        jewelryCarousel.setItems(data.jewelry || []);
       })
       .catch(() => {});
   </script>
