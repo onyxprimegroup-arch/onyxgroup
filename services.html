@@ -425,40 +425,42 @@
 
     /* 05 / General Trading — Editorial Ledger Manifest */
     .section-trading {
-      background: var(--crimson); color: var(--white); padding: 88px 6%;
-      border-top: 3px solid var(--gold);
+      background: linear-gradient(180deg, var(--gold) 0%, #F4BA00 100%);
+      color: var(--ink-dark); padding: 88px 6%;
+      border-top: 3px solid var(--crimson);
       scroll-margin-top: 84px;
     }
     .trading-top {
       display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: end;
       margin-bottom: 40px;
     }
-    .trading-top .kicker { color: var(--gold); }
+    .trading-top .kicker { color: var(--crimson); }
     .trading-top h2 {
       font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08;
+      color: var(--ink-dark);
     }
-    .trading-top h2 em { color: var(--gold); font-style: italic; }
-    .trading-top p { font-size: 1rem; line-height: 1.76; color: rgba(255, 255, 255, 0.9); }
+    .trading-top h2 em { color: var(--crimson); font-style: italic; }
+    .trading-top p { font-size: 1rem; line-height: 1.76; color: #24160E; }
 
-    .ledger-list { border-top: 1.5px solid rgba(255, 199, 0, 0.55); }
+    .ledger-list { border-top: 1.5px solid rgba(94, 17, 20, 0.35); }
     .ledger-row {
       display: grid; grid-template-columns: 80px 260px 1fr; gap: 24px; align-items: center;
       padding: 24px 18px;
-      border-bottom: 1px solid rgba(255, 199, 0, 0.3);
+      border-bottom: 1px solid rgba(94, 17, 20, 0.24);
       transition: background-color 0.25s ease, padding-left 0.25s ease;
     }
     .ledger-row:hover {
-      background: rgba(61, 10, 12, 0.45);
+      background: rgba(61, 10, 12, 0.08);
       padding-left: 28px;
     }
     .ledger-num {
-      font-family: var(--font-serif); font-size: 1.35rem; color: var(--gold); font-style: italic;
+      font-family: var(--font-serif); font-size: 1.35rem; color: var(--crimson); font-style: italic;
     }
     .ledger-title {
-      font-family: var(--font-serif); font-size: 1.35rem; color: var(--white);
+      font-family: var(--font-serif); font-size: 1.35rem; color: var(--ink-dark);
     }
     .ledger-desc {
-      font-size: 0.96rem; line-height: 1.65; color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem; line-height: 1.65; color: #24160E;
     }
 
     /* Footer */
