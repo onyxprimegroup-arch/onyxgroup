@@ -15,5 +15,19 @@
     { "src": "images/IMG_5398.jpg", "caption": "Campus Life in Malaysia" },
     { "src": "images/IMG_5428.jpg", "caption": "Cohort Group Frame" },
     { "src": "images/IMG_5460.jpg", "caption": "Educational Tour Finale" }
+  ],
+  "furnishing": [
+    { "src": "images/furnishing-sofa-1.jpg", "caption": "Sofa Collection" },
+    { "src": "images/furnishing-sofa-2.jpg", "caption": "Sofa Showcase" },
+    { "src": "images/furnishing-mattress.jpg", "caption": "Mattress Catalog" },
+    { "src": "images/furnishing-curtains.jpg", "caption": "Curtains Catalog" },
+    { "src": "images/furnishing-curtains-2.jpg", "caption": "Curtains Showcase" },
+    { "src": "images/furnishing-tables.jpg", "caption": "Table Sets Catalog" },
+    { "src": "images/furnishing-tables-2.jpg", "caption": "Table Sets Showcase" }
+  ],
+  "jewelry": [
+    { "src": "images/jade-jewelry.jpg", "caption": "Jade Jewelry" },
+    { "src": "images/gemstones-jewerly.jpg", "caption": "Gemstones Jewelry" },
+    { "src": "images/customized-jewelry.jpg", "caption": "Customized Jewelry" }
   ]
 }
