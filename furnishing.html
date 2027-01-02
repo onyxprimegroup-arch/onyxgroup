@@ -225,10 +225,10 @@
 
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-    /* Split Band (matches services.html style) */
-    .band-gold {
-      background: var(--gold); color: var(--ink-dark); padding: 76px 6%;
-      border-top: 3px solid var(--crimson);
+    /* Crimson Split Band — matches 03 / Interior & Furnishing on services.html */
+    .band-crimson {
+      background: var(--crimson); color: var(--white); padding: 76px 6%;
+      border-top: 3px solid var(--gold);
       scroll-margin-top: 84px;
     }
 
@@ -236,32 +236,33 @@
       max-width: 1280px; margin: 0 auto;
       display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center;
     }
+    .band-crimson .split-deck .deck-media { order: -1; }
 
     .kicker {
       font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
-      color: var(--crimson);
+      color: var(--gold);
     }
 
     .deck-copy h2 {
       font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.75rem);
       line-height: 1.12; margin-bottom: 18px;
     }
-    .band-gold .deck-copy h2 span { display: block; font-style: italic; color: var(--crimson); }
+    .band-crimson .deck-copy h2 span { display: block; font-style: italic; color: var(--gold); }
 
-    .deck-copy p { font-size: 1rem; line-height: 1.78; margin-bottom: 12px; color: #24160E; }
+    .deck-copy p { font-size: 1rem; line-height: 1.78; margin-bottom: 12px; color: rgba(255, 255, 255, 0.92); }
 
     .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .bio-pill {
       padding: 7px 13px; font-size: 10.5px; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
-      background: var(--crimson); color: var(--gold);
+      background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45);
     }
 
     .deck-media { position: relative; }
     .frame-box {
       position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 410px;
       overflow: hidden; background: var(--crimson-deep);
-      border: 2px solid var(--crimson-deep);
+      border: 2px solid rgba(255, 199, 0, 0.65);
       box-shadow: 0 18px 40px rgba(45, 7, 9, 0.28);
     }
 
@@ -332,13 +333,13 @@
       .nav-dropdown-menu a:hover { padding-left: 14px; }
 
       .split-deck, .footer-top { grid-template-columns: 1fr; gap: 24px; }
-      .band-gold .split-deck .deck-media { order: 2; }
+      .band-crimson .split-deck .deck-media { order: 2; }
     }
 
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
-      .band-gold { padding: 60px 5% 84px; }
+      .band-crimson { padding: 60px 5% 84px; }
       .frame-box { aspect-ratio: 4 / 3; max-height: none; }
       .frame-arrows {
         position: static;
@@ -389,7 +390,7 @@
   <section class="hero">
     <canvas id="hero-canvas"></canvas>
     <div class="hero-inner">
-      <div class="eyebrow">02 / SERVICES DIVISION</div>
+      <div class="eyebrow">03 / SERVICES DIVISION</div>
       <h1>Interior &amp; <em>Furnishing.</em></h1>
       <div class="hero-row">
         <p>
@@ -403,11 +404,21 @@
     </div>
   </section>
 
-  <!-- 02 / INTERIOR & FURNISHING — SAME STYLE AS SERVICES PAGE -->
-  <section class="band-gold" id="furnishing">
+  <!-- 03 / INTERIOR & FURNISHING — MATCHES SERVICES PAGE 03 -->
+  <section class="band-crimson" id="furnishing">
     <div class="split-deck">
+      <div class="deck-media">
+        <div class="frame-box">
+          <img id="furnishingImg" src="" alt="Onyx Prime Group interior and furnishing photograph" decoding="async" />
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="furnishingPrev" aria-label="Previous furnishing photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="furnishingNext" aria-label="Next furnishing photo" data-cursor="NEXT">→</button>
+        </div>
+      </div>
+
       <div class="deck-copy">
-        <div class="kicker">02 / Interior &amp; Furnishing</div>
+        <div class="kicker">03 / Interior &amp; Furnishing</div>
         <h2>Spaces Designed for <span>Modern Living</span></h2>
         <p>
           We deliver curated interior furnishing solutions for residences, hospitality environments, and commercial developments—balancing refined aesthetics, durable materials, and turnkey execution.
@@ -416,16 +427,6 @@
           <span class="bio-pill">Residential Interiors</span>
           <span class="bio-pill">Commercial Fit-Outs</span>
           <span class="bio-pill">Turnkey Sourcing</span>
-        </div>
-      </div>
-
-      <div class="deck-media">
-        <div class="frame-box">
-          <img id="furnishingImg" src="" alt="Onyx Prime Group interior and furnishing photograph" decoding="async" />
-        </div>
-        <div class="frame-arrows">
-          <button type="button" class="arrow-btn prev" id="furnishingPrev" aria-label="Previous furnishing photo" data-cursor="PREV">←</button>
-          <button type="button" class="arrow-btn next" id="furnishingNext" aria-label="Next furnishing photo" data-cursor="NEXT">→</button>
         </div>
       </div>
     </div>
