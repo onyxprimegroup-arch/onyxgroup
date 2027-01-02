@@ -225,10 +225,15 @@
 
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-    /* Split Band (matches 01 / Delegations on services.html) */
+    /* Split Bands (matches 01 & 02 on services.html) */
     .band-gold {
       background: var(--gold); color: var(--ink-dark); padding: 76px 6%;
       border-top: 3px solid var(--crimson);
+      scroll-margin-top: 84px;
+    }
+    .band-crimson {
+      background: var(--crimson); color: var(--white); padding: 76px 6%;
+      border-top: 3px solid var(--gold);
       scroll-margin-top: 84px;
     }
 
@@ -236,26 +241,32 @@
       max-width: 1280px; margin: 0 auto;
       display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center;
     }
+    .band-crimson .split-deck .deck-media { order: -1; }
 
     .kicker {
       font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
-      color: var(--crimson);
     }
+    .band-gold .kicker { color: var(--crimson); }
+    .band-crimson .kicker { color: var(--gold); }
 
     .deck-copy h2 {
       font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.75rem);
       line-height: 1.12; margin-bottom: 18px;
     }
     .band-gold .deck-copy h2 span { display: block; font-style: italic; color: var(--crimson); }
+    .band-crimson .deck-copy h2 span { display: block; font-style: italic; color: var(--gold); }
 
-    .deck-copy p { font-size: 1rem; line-height: 1.78; margin-bottom: 12px; color: #24160E; }
+    .deck-copy p { font-size: 1rem; line-height: 1.78; margin-bottom: 12px; }
+    .band-gold .deck-copy p { color: #24160E; }
+    .band-crimson .deck-copy p { color: rgba(255, 255, 255, 0.92); }
 
     .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .bio-pill {
       padding: 7px 13px; font-size: 10.5px; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
-      background: var(--crimson); color: var(--gold);
     }
+    .band-gold .bio-pill { background: var(--crimson); color: var(--gold); }
+    .band-crimson .bio-pill { background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45); }
 
     .deck-media { position: relative; }
     .frame-box {
@@ -264,6 +275,7 @@
       border: 2px solid var(--crimson-deep);
       box-shadow: 0 18px 40px rgba(45, 7, 9, 0.28);
     }
+    .band-crimson .frame-box { border-color: rgba(255, 199, 0, 0.65); }
 
     .frame-box img {
       width: 100%; height: 100%; object-fit: cover; display: block;
@@ -332,13 +344,14 @@
       .nav-dropdown-menu a:hover { padding-left: 14px; }
 
       .split-deck, .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .band-crimson .split-deck .deck-media,
       .band-gold .split-deck .deck-media { order: 2; }
     }
 
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
-      .band-gold { padding: 60px 5% 84px; }
+      .band-gold, .band-crimson { padding: 60px 5% 84px; }
       .frame-box { aspect-ratio: 4 / 3; max-height: none; }
       .frame-arrows {
         position: static;
@@ -390,14 +403,14 @@
   <section class="hero">
     <canvas id="hero-canvas"></canvas>
     <div class="hero-inner">
-      <div class="eyebrow">01 / SERVICES DIVISION</div>
-      <h1>Corporate Training &amp; <em>Delegations.</em></h1>
+      <div class="eyebrow">01 &amp; 02 / SERVICES DIVISION</div>
+      <h1>Corporate Training, <em>Delegations &amp; Tours.</em></h1>
       <div class="hero-row">
         <p>
-          Tailored corporate training and international delegation programmes organised by Onyx Prime Group.
+          Tailored corporate training, international delegations, and educational consultation programmes organised by Onyx Prime Group.
         </p>
         <div class="hero-actions">
-          <a href="#delegations" class="btn-primary magnetic" data-cursor="VIEW">View Programme</a>
+          <a href="#delegations" class="btn-primary magnetic" data-cursor="VIEW">Explore Programmes</a>
           <a href="contact.html?service=Corporate%20Training%20%26%20Delegations" class="btn-outline magnetic" data-cursor="BOOK">Request Briefing ↗</a>
         </div>
       </div>
@@ -427,6 +440,37 @@
         <div class="frame-arrows">
           <button type="button" class="arrow-btn prev" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
           <button type="button" class="arrow-btn next" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / EDUCATION & INTERNATIONAL TOURS — SAME STYLE AS SERVICES PAGE -->
+  <section class="band-crimson" id="education">
+    <div class="split-deck">
+      <div class="deck-media">
+        <div class="frame-box">
+          <img id="educationImg" src="" alt="Onyx Prime Group international education tour photograph" decoding="async" />
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="educationPrev" aria-label="Previous education photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="educationNext" aria-label="Next education photo" data-cursor="NEXT">→</button>
+        </div>
+      </div>
+
+      <div class="deck-copy">
+        <div class="kicker">02 / Educational Consultation &amp; International Tours</div>
+        <h2>Expanding Horizons. <span>Empowering Future Generations.</span></h2>
+        <p>
+          Onyx Prime Group facilitates international educational opportunities by supporting students, parents, and educational institutions in exploring academic pathways and global learning experiences.
+        </p>
+        <p>
+          Through our international university network and institutional partnerships, we organise educational tours, university visits, consultations, and student engagement programmes that provide valuable insight into overseas education.
+        </p>
+        <div class="bio-pills">
+          <span class="bio-pill">University Visits</span>
+          <span class="bio-pill">Consultations</span>
+          <span class="bio-pill">Student Engagement</span>
         </div>
       </div>
     </div>
@@ -555,7 +599,7 @@
       requestAnimationFrame(drawPts);
     })();
 
-    /* UNTOUCHED ORIGINAL CAROUSEL FOR 01 */
+    /* UNTOUCHED ORIGINAL CAROUSEL FOR 01 & 02 */
     function createAutoCarousel({ imgId, prevId, nextId, intervalMs = 4200 }) {
       const img = document.getElementById(imgId);
       const prevBtn = document.getElementById(prevId);
@@ -624,10 +668,18 @@
       intervalMs: 4200
     });
 
+    const educationCarousel = createAutoCarousel({
+      imgId: 'educationImg',
+      prevId: 'educationPrev',
+      nextId: 'educationNext',
+      intervalMs: 4800
+    });
+
     fetch('services.json')
       .then((r) => r.json())
       .then((data) => {
         delegationsCarousel.setItems(data.delegations || []);
+        educationCarousel.setItems(data.education || []);
       })
       .catch(() => {});
   </script>
