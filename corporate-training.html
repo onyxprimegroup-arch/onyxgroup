@@ -175,12 +175,12 @@
       padding: 8px 13px; font-size: 18px; cursor: pointer; z-index: 1002;
     }
 
-    /* Hero */
+    /* Compact Hero with Homepage Stagger Animations */
     .hero {
-      position: relative; padding: 142px 6% 74px; overflow: hidden;
+      position: relative; padding: 138px 6% 68px; overflow: hidden;
       background:
-        radial-gradient(circle at 78% 28%, rgba(255, 199, 0, 0.2), transparent 50%),
-        linear-gradient(110deg, rgba(45, 7, 9, 0.95) 15%, rgba(94, 17, 20, 0.8) 62%, rgba(61, 10, 12, 0.93) 100%),
+        radial-gradient(circle at 78% 28%, rgba(255, 199, 0, 0.18), transparent 50%),
+        linear-gradient(110deg, rgba(45, 7, 9, 0.94) 15%, rgba(94, 17, 20, 0.78) 62%, rgba(61, 10, 12, 0.92) 100%),
         url('images/corporatetraining1.jpg') center/cover no-repeat;
     }
     #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
@@ -195,19 +195,19 @@
     .eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
 
     .hero h1 {
-      font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4.2rem);
-      line-height: 1.06; font-weight: 700; max-width: 820px;
+      font-family: var(--font-serif); font-size: clamp(2.3rem, 5vw, 4.1rem);
+      line-height: 1.06; font-weight: 700; max-width: 780px;
       opacity: 0; transform: translateY(24px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
     }
     .hero h1 em { color: var(--gold); font-style: italic; text-shadow: 0 10px 35px rgba(255, 199, 0, 0.26); }
 
     .hero-row {
-      margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+      margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
       opacity: 0; transform: translateY(20px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
     }
-    .hero-row p { max-width: 610px; color: rgba(255, 255, 255, 0.9); line-height: 1.75; font-size: 15.5px; }
+    .hero-row p { max-width: 580px; color: rgba(255, 255, 255, 0.88); line-height: 1.7; font-size: 15px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-primary {
       padding: 13px 22px; background: var(--gold); color: var(--crimson-deep);
@@ -225,159 +225,65 @@
 
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-    /* Gold Showcase Band */
+    /* Split Band (matches 01 / Delegations on services.html) */
     .band-gold {
-      background: linear-gradient(180deg, var(--gold) 0%, #F4BA00 100%);
-      color: var(--ink-dark); padding: 84px 6%;
+      background: var(--gold); color: var(--ink-dark); padding: 76px 6%;
       border-top: 3px solid var(--crimson);
+      scroll-margin-top: 84px;
     }
-    .container { max-width: 1280px; margin: 0 auto; }
 
-    .stage-grid {
-      display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 26px; align-items: stretch;
+    .split-deck {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center;
     }
-    .stage-frame {
-      position: relative; aspect-ratio: 16 / 10; min-height: 360px; overflow: hidden;
-      background: var(--crimson-deep); border: 2px solid var(--crimson-deep);
-      box-shadow: 0 22px 48px rgba(45, 7, 9, 0.28);
+
+    .kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
+      color: var(--crimson);
     }
-    .stage-frame img {
+
+    .deck-copy h2 {
+      font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      line-height: 1.12; margin-bottom: 18px;
+    }
+    .band-gold .deck-copy h2 span { display: block; font-style: italic; color: var(--crimson); }
+
+    .deck-copy p { font-size: 1rem; line-height: 1.78; margin-bottom: 12px; color: #24160E; }
+
+    .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .bio-pill {
+      padding: 7px 13px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
+      background: var(--crimson); color: var(--gold);
+    }
+
+    .deck-media { position: relative; }
+    .frame-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 410px;
+      overflow: hidden; background: var(--crimson-deep);
+      border: 2px solid var(--crimson-deep);
+      box-shadow: 0 18px 40px rgba(45, 7, 9, 0.28);
+    }
+
+    .frame-box img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 1; transform: translate3d(0, 0, 0);
+      transition: opacity 0.36s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .stage-frame:hover img { transform: scale(1.03); }
-    .stage-caption {
-      position: absolute; left: 18px; bottom: 18px; right: 132px;
-      padding: 12px 16px; background: rgba(61, 10, 12, 0.92);
-      border-left: 3px solid var(--gold); color: var(--white); backdrop-filter: blur(8px);
-    }
-    .stage-caption span {
-      display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
-    }
-    .stage-caption strong { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; }
+    .frame-box img.is-swapping { opacity: 0.18; transform: translate3d(18px, 0, 0); }
 
-    .stage-arrows {
-      position: absolute; right: 14px; bottom: 14px; display: flex; gap: 8px; z-index: 3;
+    .frame-arrows {
+      position: absolute; right: 14px; bottom: 14px;
+      display: flex; gap: 8px; z-index: 3;
     }
     .arrow-btn {
-      width: 44px; height: 44px; display: grid; place-items: center; font-size: 18px; cursor: pointer;
-      background: rgba(61, 10, 12, 0.92); color: var(--gold); border: 1.5px solid var(--gold);
+      width: 44px; height: 44px; display: grid; place-items: center;
+      font-size: 18px; cursor: pointer;
+      background: rgba(61, 10, 12, 0.92); color: var(--gold);
+      border: 1.5px solid var(--gold);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     .arrow-btn:hover { background: var(--gold); color: var(--crimson-deep); }
-
-    .brief-panel {
-      background: var(--crimson-deep); color: var(--white); border: 2px solid var(--crimson-deep);
-      padding: 30px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-      box-shadow: 0 22px 48px rgba(45, 7, 9, 0.22);
-    }
-    .brief-panel .kicker {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 8px;
-    }
-    .brief-panel h2 {
-      font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.15; color: var(--white); margin-bottom: 12px;
-    }
-    .brief-panel p { font-size: 0.95rem; line-height: 1.72; color: rgba(255, 255, 255, 0.88); }
-    .pillar-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-    .pillar-list li {
-      padding-left: 14px; border-left: 2px solid var(--gold);
-      font-size: 0.9rem; color: rgba(255, 255, 255, 0.92);
-    }
-    .panel-cta {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 14px 20px; background: var(--gold); color: var(--crimson-deep);
-      text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      transition: background-color 0.25s ease, transform 0.25s ease;
-    }
-    .panel-cta:hover { background: var(--gold-bright); transform: translateY(-2px); }
-
-    .thumbs-bar {
-      margin-top: 16px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px;
-    }
-    .thumb-btn {
-      position: relative; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; cursor: pointer;
-      border: 2px solid rgba(61, 10, 12, 0.45); background: var(--crimson-deep); opacity: 0.9;
-      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-btn:hover, .thumb-btn.active {
-      opacity: 1; border-color: var(--crimson-deep); transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(45, 7, 9, 0.26);
-    }
-
-    /* Crimson Archive Gallery Band */
-    .band-crimson {
-      background: var(--crimson); color: var(--white); padding: 88px 6%;
-      border-top: 3px solid var(--gold);
-    }
-    .section-head {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-      gap: 24px; margin-bottom: 38px;
-    }
-    .section-head .kicker {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 8px;
-    }
-    .section-head h2 {
-      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08;
-    }
-    .section-head h2 em { color: var(--gold); font-style: italic; }
-    .section-head p { max-width: 470px; font-size: 0.98rem; line-height: 1.72; color: rgba(255, 255, 255, 0.88); }
-
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
-    }
-    .gallery-card {
-      position: relative; aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer;
-      border: 1.5px solid rgba(255, 199, 0, 0.45); background: var(--crimson-deep);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-    }
-    .gallery-card:hover { transform: translateY(-6px); border-color: var(--gold); }
-    .gallery-card img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .gallery-card:hover img { transform: scale(1.06); }
-    .gallery-card::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(25, 4, 6, 0.92) 100%);
-      pointer-events: none;
-    }
-    .gallery-meta { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; }
-    .gallery-meta span {
-      display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
-    }
-    .gallery-meta h3 { font-family: var(--font-serif); font-size: 1.18rem; color: var(--white); }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; background: rgba(20, 3, 5, 0.92);
-      backdrop-filter: blur(10px); z-index: 20000;
-      display: none; align-items: center; justify-content: center; padding: 28px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox-inner {
-      position: relative; max-width: 1040px; width: 100%;
-      border: 2px solid var(--gold); background: var(--crimson-deep); padding: 14px;
-    }
-    .lightbox-inner img {
-      width: 100%; max-height: 75vh; object-fit: contain; display: block; background: #140305;
-    }
-    .lightbox-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 14px 6px 4px; color: var(--white);
-    }
-    .lightbox-bar strong { font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold); }
-    .lightbox-close {
-      background: var(--gold); color: var(--crimson-deep); border: none;
-      padding: 8px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; cursor: pointer;
-    }
 
     /* Footer */
     footer {
@@ -425,18 +331,26 @@
       .nav-dropdown-menu a { padding: 9px 10px; font-size: 10.5px; }
       .nav-dropdown-menu a:hover { padding-left: 14px; }
 
-      .stage-grid, .footer-top { grid-template-columns: 1fr; gap: 24px; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-deck, .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .band-gold .split-deck .deck-media { order: 2; }
     }
 
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
-      .band-gold, .band-crimson { padding: 60px 5% 76px; }
-      .stage-frame { min-height: 240px; aspect-ratio: 4 / 3; }
-      .stage-caption { right: 14px; bottom: 72px; }
-      .stage-arrows { left: 14px; right: 14px; justify-content: flex-end; }
-      .gallery-grid { grid-template-columns: 1fr; }
+      .band-gold { padding: 60px 5% 84px; }
+      .frame-box { aspect-ratio: 4 / 3; max-height: none; }
+      .frame-arrows {
+        position: static;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .arrow-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+      }
     }
   </style>
 </head>
@@ -476,80 +390,47 @@
   <section class="hero">
     <canvas id="hero-canvas"></canvas>
     <div class="hero-inner">
-      <div class="eyebrow">01 / Services Division</div>
-      <h1>Corporate Training &amp; <em>Delegation Programmes.</em></h1>
+      <div class="eyebrow">01 / SERVICES DIVISION</div>
+      <h1>Corporate Training &amp; <em>Delegations.</em></h1>
       <div class="hero-row">
         <p>
-          Tailored international delegations, structured executive training, expert engagements, and institutional visits organised by Onyx Prime Group.
+          Tailored corporate training and international delegation programmes organised by Onyx Prime Group.
         </p>
         <div class="hero-actions">
-          <a href="#showcase" class="btn-primary magnetic" data-cursor="VIEW">View Showcase</a>
+          <a href="#delegations" class="btn-primary magnetic" data-cursor="VIEW">View Programme</a>
           <a href="contact.html?service=Corporate%20Training%20%26%20Delegations" class="btn-outline magnetic" data-cursor="BOOK">Request Briefing ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band-gold" id="showcase">
-    <div class="container">
-      <div class="stage-grid">
-        <div class="stage-frame">
-          <img id="stageImg" src="" alt="Corporate training and delegation photograph" decoding="async" />
-          <div class="stage-caption">
-            <span id="stageIndex">Delegation 01</span>
-            <strong id="stageCaption">Executive Briefing</strong>
-          </div>
-          <div class="stage-arrows">
-            <button type="button" class="arrow-btn" id="stagePrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
-            <button type="button" class="arrow-btn" id="stageNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
-          </div>
-        </div>
-
-        <aside class="brief-panel">
-          <div>
-            <div class="kicker">Programme Scope</div>
-            <h2>Industry Exposure &amp; Knowledge Exchange</h2>
-            <p>
-              We organise tailored corporate training and international delegation programmes, giving professionals and organisations direct access to global benchmarks and institutional hosts.
-            </p>
-            <ul class="pillar-list">
-              <li>Structured training workshops &amp; executive roundtables</li>
-              <li>Direct engagements with sector specialists &amp; leaders</li>
-              <li>Curated institutional &amp; facility site visits</li>
-            </ul>
-          </div>
-          <a href="contact.html?service=Corporate%20Training%20%26%20Delegations" class="panel-cta magnetic" data-cursor="INQUIRE">Plan a Delegation ↗</a>
-        </aside>
-      </div>
-
-      <div class="thumbs-bar" id="thumbsBar"></div>
-    </div>
-  </section>
-
-  <section class="band-crimson" id="archive">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Delegation Archive</div>
-          <h2>Full Photo <em>Gallery</em></h2>
-        </div>
+  <!-- 01 / DELEGATIONS — SAME STYLE AS SERVICES PAGE -->
+  <section class="band-gold" id="delegations">
+    <div class="split-deck">
+      <div class="deck-copy">
+        <div class="kicker">01 / Corporate Training &amp; Delegation Programmes</div>
+        <h2>Industry Exposure &amp; <span>Knowledge Exchange</span></h2>
         <p>
-          Every photograph loaded from <code>services.json</code> under <code>delegations</code>. Click any card to inspect full-size.
+          We organise tailored corporate training and international delegation programmes, providing professionals and organisations with opportunities for industry exposure, knowledge exchange, and professional development through structured training sessions, expert engagements, and institutional visits.
         </p>
+        <div class="bio-pills">
+          <span class="bio-pill">Structured Training</span>
+          <span class="bio-pill">Expert Engagements</span>
+          <span class="bio-pill">Institutional Visits</span>
+        </div>
       </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <div class="deck-media">
+        <div class="frame-box">
+          <img id="delegationsImg" src="" alt="Onyx Prime Group corporate delegation photograph" decoding="async" />
+        </div>
+        <div class="frame-arrows">
+          <button type="button" class="arrow-btn prev" id="delegationsPrev" aria-label="Previous delegation photo" data-cursor="PREV">←</button>
+          <button type="button" class="arrow-btn next" id="delegationsNext" aria-label="Next delegation photo" data-cursor="NEXT">→</button>
+        </div>
+      </div>
     </div>
   </section>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
-    <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-bar">
-        <strong id="lightboxCaption"></strong>
-        <button type="button" class="lightbox-close" id="lightboxClose">Close ✕</button>
-      </div>
-    </div>
-  </div>
 
   <footer>
     <div class="footer-top">
@@ -566,7 +447,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Onyx Prime</a></li>
           <li><a href="real-estate.html">Real Estate</a></li>
-          <li><a href="services.html">Services Overview</a></li>
+          <li><a href="services.html">Services &amp; Delegations</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -674,108 +555,79 @@
       requestAnimationFrame(drawPts);
     })();
 
-    /* Lightbox */
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const lightboxClose = document.getElementById('lightboxClose');
-    function openLightbox(src, caption) {
-      lightboxImg.src = src;
-      lightboxCaption.textContent = caption || '';
-      lightbox.classList.add('open');
-    }
-    function closeLightbox() { lightbox.classList.remove('open'); }
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    /* UNTOUCHED ORIGINAL CAROUSEL FOR 01 */
+    function createAutoCarousel({ imgId, prevId, nextId, intervalMs = 4200 }) {
+      const img = document.getElementById(imgId);
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+      let items = [], index = 0, timer = null, swapTimer = null;
 
-    /* Delegations Showcase + Gallery from services.json */
-    const stageImg = document.getElementById('stageImg');
-    const stageIndex = document.getElementById('stageIndex');
-    const stageCaption = document.getElementById('stageCaption');
-    const thumbsBar = document.getElementById('thumbsBar');
-    const galleryGrid = document.getElementById('galleryGrid');
-    let items = [], active = 0, timer = null;
-
-    function renderStage() {
-      if (!items.length) return;
-      const item = items[active];
-      const num = String(active + 1).padStart(2, '0');
-      stageImg.style.opacity = '0.25';
-      setTimeout(() => {
-        stageImg.src = item.src;
-        stageImg.alt = item.caption || `Delegation ${num}`;
-        stageIndex.textContent = `Delegation ${num}`;
-        stageCaption.textContent = item.caption || 'Corporate Training & Delegation';
-        stageImg.style.opacity = '1';
-      }, 120);
-      thumbsBar.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === active);
-      });
-    }
-
-    function restartAuto() {
-      clearInterval(timer);
-      if (items.length > 1) {
-        timer = setInterval(() => {
-          active = (active + 1) % items.length;
-          renderStage();
-        }, 4600);
+      function preload(i) {
+        if (!items.length) return;
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = items[i].src;
       }
+
+      function render(instant = false) {
+        if (!items.length) return;
+        const nextSrc = items[index].src;
+        clearTimeout(swapTimer);
+        const apply = () => {
+          img.src = nextSrc;
+          img.onload = () => img.classList.remove('is-swapping');
+          if (img.complete) img.classList.remove('is-swapping');
+        };
+        if (instant || !img.src) {
+          apply();
+        } else {
+          img.classList.add('is-swapping');
+          swapTimer = setTimeout(apply, 150);
+        }
+        preload((index + 1) % items.length);
+      }
+
+      function restartTimer() {
+        clearInterval(timer);
+        if (items.length > 1) {
+          timer = setInterval(() => {
+            index = (index + 1) % items.length;
+            render(false);
+          }, intervalMs);
+        }
+      }
+
+      function step(delta) {
+        if (!items.length) return;
+        index = (index + delta + items.length) % items.length;
+        render(false);
+        restartTimer();
+      }
+
+      prevBtn.addEventListener('click', () => step(-1));
+      nextBtn.addEventListener('click', () => step(1));
+
+      return {
+        setItems(nextItems) {
+          items = Array.isArray(nextItems) ? nextItems : [];
+          index = 0;
+          render(true);
+          restartTimer();
+        }
+      };
     }
 
-    document.getElementById('stagePrev').addEventListener('click', () => {
-      if (!items.length) return;
-      active = (active - 1 + items.length) % items.length;
-      renderStage(); restartAuto();
-    });
-    document.getElementById('stageNext').addEventListener('click', () => {
-      if (!items.length) return;
-      active = (active + 1) % items.length;
-      renderStage(); restartAuto();
+    const delegationsCarousel = createAutoCarousel({
+      imgId: 'delegationsImg',
+      prevId: 'delegationsPrev',
+      nextId: 'delegationsNext',
+      intervalMs: 4200
     });
 
     fetch('services.json')
       .then((r) => r.json())
       .then((data) => {
-        items = Array.isArray(data.delegations) ? data.delegations : [];
-        if (!items.length) return;
-
-        thumbsBar.innerHTML = '';
-        galleryGrid.innerHTML = '';
-
-        items.forEach((item, i) => {
-          const num = String(i + 1).padStart(2, '0');
-          const label = item.caption || `Delegation ${num}`;
-
-          const thumb = document.createElement('button');
-          thumb.type = 'button';
-          thumb.className = 'thumb-btn' + (i === 0 ? ' active' : '');
-          thumb.setAttribute('aria-label', label);
-          thumb.innerHTML = `<img src="${item.src}" alt="${label}" decoding="async" />`;
-          thumb.addEventListener('click', () => {
-            active = i;
-            renderStage();
-            restartAuto();
-          });
-          thumbsBar.appendChild(thumb);
-
-          const card = document.createElement('article');
-          card.className = 'gallery-card';
-          card.dataset.cursor = 'ZOOM';
-          card.innerHTML = `
-            <img src="${item.src}" alt="${label}" decoding="async" />
-            <div class="gallery-meta">
-              <span>Delegation ${num}</span>
-              <h3>${label}</h3>
-            </div>
-          `;
-          card.addEventListener('click', () => openLightbox(item.src, label));
-          galleryGrid.appendChild(card);
-        });
-
-        renderStage();
-        restartAuto();
+        delegationsCarousel.setItems(data.delegations || []);
       })
       .catch(() => {});
   </script>
