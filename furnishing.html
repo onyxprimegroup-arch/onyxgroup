@@ -225,66 +225,104 @@
 
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-    /* Crimson Split Band — matches 03 / Interior & Furnishing on services.html */
-    .band-crimson {
-      background: var(--crimson); color: var(--white); padding: 76px 6%;
-      border-top: 3px solid var(--gold);
-      scroll-margin-top: 84px;
-    }
-
-    .split-deck {
-      max-width: 1280px; margin: 0 auto;
-      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center;
-    }
-    .band-crimson .split-deck .deck-media { order: -1; }
-
     .kicker {
       font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
-      color: var(--gold);
     }
 
-    .deck-copy h2 {
-      font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-      line-height: 1.12; margin-bottom: 18px;
+    /* 03 / Interior & Furnishing — Interactive Catalog Showcase (exact match to services.html) */
+    .section-furnishing {
+      background: linear-gradient(180deg, var(--gold) 0%, #F4BA00 100%);
+      color: var(--ink-dark); padding: 86px 6%;
+      border-top: 3px solid var(--crimson);
+      scroll-margin-top: 84px;
     }
-    .band-crimson .deck-copy h2 span { display: block; font-style: italic; color: var(--gold); }
+    .new-container { max-width: 1280px; margin: 0 auto; }
 
-    .deck-copy p { font-size: 1rem; line-height: 1.78; margin-bottom: 12px; color: rgba(255, 255, 255, 0.92); }
-
-    .bio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .bio-pill {
-      padding: 7px 13px; font-size: 10.5px; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; width: fit-content;
-      background: var(--crimson-deep); color: var(--gold); border: 1px solid rgba(255, 199, 0, 0.45);
+    .furnishing-top {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 28px; margin-bottom: 34px;
+      padding-bottom: 26px; border-bottom: 1.5px solid rgba(94, 17, 20, 0.28);
+    }
+    .furnishing-top .kicker { color: var(--crimson); }
+    .furnishing-top h2 {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.08; color: var(--ink-dark);
+    }
+    .furnishing-top h2 em { font-style: italic; color: var(--crimson); }
+    .furnishing-top p {
+      max-width: 480px; font-size: 0.98rem; line-height: 1.72; color: #24160E;
     }
 
-    .deck-media { position: relative; }
-    .frame-box {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 410px;
+    .catalog-stage {
+      display: grid; grid-template-columns: 1.65fr 0.85fr; gap: 22px; align-items: stretch;
+    }
+    .stage-main {
+      position: relative; aspect-ratio: 16 / 10; min-height: 360px;
       overflow: hidden; background: var(--crimson-deep);
-      border: 2px solid rgba(255, 199, 0, 0.65);
-      box-shadow: 0 18px 40px rgba(45, 7, 9, 0.28);
+      border: 2px solid var(--crimson-deep);
+      box-shadow: 0 22px 46px rgba(45, 7, 9, 0.26);
     }
-
-    .frame-box img {
+    .stage-main img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      opacity: 1; transform: translate3d(0, 0, 0);
-      transition: opacity 0.36s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: contrast(1.03) saturate(1.03);
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
     }
-    .frame-box img.is-swapping { opacity: 0.18; transform: translate3d(18px, 0, 0); }
+    .stage-main:hover img { transform: scale(1.03); }
+    .stage-badge {
+      position: absolute; left: 18px; bottom: 18px;
+      padding: 10px 16px; background: rgba(61, 10, 12, 0.92);
+      border-left: 3px solid var(--gold); color: var(--white);
+      backdrop-filter: blur(8px);
+    }
+    .stage-badge span {
+      display: block; font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+    }
+    .stage-badge strong { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; }
 
-    .frame-arrows {
-      position: absolute; right: 14px; bottom: 14px;
-      display: flex; gap: 8px; z-index: 3;
+    .stage-sidebar {
+      background: var(--crimson-deep); color: var(--white);
+      border: 2px solid var(--crimson-deep); padding: 28px 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      box-shadow: 0 22px 46px rgba(45, 7, 9, 0.2);
     }
-    .arrow-btn {
-      width: 44px; height: 44px; display: grid; place-items: center;
-      font-size: 18px; cursor: pointer;
-      background: rgba(61, 10, 12, 0.92); color: var(--gold);
-      border: 1.5px solid var(--gold);
-      transition: background-color 0.2s ease, color 0.2s ease;
+    .stage-sidebar h3 {
+      font-family: var(--font-serif); font-size: 1.45rem; color: var(--gold); line-height: 1.2; margin-bottom: 10px;
     }
-    .arrow-btn:hover { background: var(--gold); color: var(--crimson-deep); }
+    .stage-sidebar p { font-size: 0.92rem; line-height: 1.65; color: rgba(255, 255, 255, 0.86); }
+    .package-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    .package-chip {
+      padding: 6px 12px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(255, 199, 0, 0.55); color: var(--gold);
+      background: rgba(139, 30, 34, 0.45);
+    }
+    .stage-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 18px; background: var(--gold); color: var(--crimson-deep);
+      text-decoration: none; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+    .stage-cta:hover { background: var(--gold-bright); transform: translateY(-2px); }
+
+    .catalog-thumbs {
+      margin-top: 16px;
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px;
+    }
+    .thumb-btn {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      border: 2px solid rgba(61, 10, 12, 0.45); background: var(--crimson-deep);
+      cursor: pointer; padding: 0; opacity: 0.92;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.03) saturate(1.03); }
+    .thumb-btn:hover, .thumb-btn.active {
+      opacity: 1; border-color: var(--crimson-deep); transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(45, 7, 9, 0.25);
+    }
 
     /* Footer */
     footer {
@@ -332,26 +370,16 @@
       .nav-dropdown-menu a { padding: 9px 10px; font-size: 10.5px; }
       .nav-dropdown-menu a:hover { padding-left: 14px; }
 
-      .split-deck, .footer-top { grid-template-columns: 1fr; gap: 24px; }
-      .band-crimson .split-deck .deck-media { order: 2; }
+      .catalog-stage, .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .catalog-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none; }
-      .band-crimson { padding: 60px 5% 84px; }
-      .frame-box { aspect-ratio: 4 / 3; max-height: none; }
-      .frame-arrows {
-        position: static;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 14px;
-      }
-      .arrow-btn {
-        width: 46px;
-        height: 46px;
-        font-size: 19px;
-      }
+      .section-furnishing { padding: 60px 5% 84px; }
+      .stage-main { min-height: 240px; aspect-ratio: 4 / 3; }
+      .catalog-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -394,41 +422,57 @@
       <h1>Interior &amp; <em>Furnishing.</em></h1>
       <div class="hero-row">
         <p>
-          Refined interior furnishing solutions, bespoke residential styling, and commercial spaces curated by Onyx Prime Group.
+          Worldwide import across sofas, mattresses, curtains, and table sets—order individual pieces or complete turnkey furnishing packages tailored to your property.
         </p>
         <div class="hero-actions">
-          <a href="#furnishing" class="btn-primary magnetic" data-cursor="VIEW">View Collection</a>
+          <a href="#furnishing" class="btn-primary magnetic" data-cursor="VIEW">View Catalog</a>
           <a href="contact.html?service=Interior%20%26%20Furnishing" class="btn-outline magnetic" data-cursor="BOOK">Request Quote ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 / INTERIOR & FURNISHING — MATCHES SERVICES PAGE 03 -->
-  <section class="band-crimson" id="furnishing">
-    <div class="split-deck">
-      <div class="deck-media">
-        <div class="frame-box">
-          <img id="furnishingImg" src="" alt="Onyx Prime Group interior and furnishing photograph" decoding="async" />
+  <!-- 03 / INTERIOR & FURNISHING — INTERACTIVE CATALOG SHOWCASE -->
+  <section class="section-furnishing" id="furnishing">
+    <div class="new-container">
+      <div class="furnishing-top">
+        <div>
+          <div class="kicker">03 / Interior &amp; Furnishing</div>
+          <h2>Curated Catalogs &amp; <em>Global Fit-Outs</em></h2>
         </div>
-        <div class="frame-arrows">
-          <button type="button" class="arrow-btn prev" id="furnishingPrev" aria-label="Previous furnishing photo" data-cursor="PREV">←</button>
-          <button type="button" class="arrow-btn next" id="furnishingNext" aria-label="Next furnishing photo" data-cursor="NEXT">→</button>
-        </div>
+        <p>
+          Worldwide import across sofas, mattresses, curtains, and table sets—order individual pieces or complete turnkey furnishing packages tailored to your property.
+        </p>
       </div>
 
-      <div class="deck-copy">
-        <div class="kicker">03 / Interior &amp; Furnishing</div>
-        <h2>Spaces Designed for <span>Modern Living</span></h2>
-        <p>
-          We deliver curated interior furnishing solutions for residences, hospitality environments, and commercial developments—balancing refined aesthetics, durable materials, and turnkey execution.
-        </p>
-        <div class="bio-pills">
-          <span class="bio-pill">Residential Interiors</span>
-          <span class="bio-pill">Commercial Fit-Outs</span>
-          <span class="bio-pill">Turnkey Sourcing</span>
+      <div class="catalog-stage">
+        <div class="stage-main">
+          <img id="furnishingStageImg" src="" alt="Interior and furnishing catalog preview" decoding="async" />
+          <div class="stage-badge">
+            <span>Catalog Preview</span>
+            <strong id="furnishingStageCaption">Sofa Collection</strong>
+          </div>
         </div>
+
+        <aside class="stage-sidebar">
+          <div>
+            <h3>Choose Separately or Choose a Package</h3>
+            <p>
+              Direct sourcing and worldwide shipping for residential, hospitality, and short-stay units—built around your floor plan and budget.
+            </p>
+            <div class="package-strip">
+              <span class="package-chip">Studio</span>
+              <span class="package-chip">1-Bed</span>
+              <span class="package-chip">2-Bed</span>
+              <span class="package-chip">Villa</span>
+              <span class="package-chip">Airbnb</span>
+            </div>
+          </div>
+          <a href="contact.html?service=Interior%20%26%20Furnishing" class="stage-cta magnetic" data-cursor="INQUIRE">Request Catalog &amp; Quote ↗</a>
+        </aside>
       </div>
+
+      <div class="catalog-thumbs" id="furnishingThumbs"></div>
     </div>
   </section>
 
@@ -555,79 +599,48 @@
       requestAnimationFrame(drawPts);
     })();
 
-    /* UNTOUCHED ORIGINAL CAROUSEL FOR FURNISHING */
-    function createAutoCarousel({ imgId, prevId, nextId, intervalMs = 4200 }) {
-      const img = document.getElementById(imgId);
-      const prevBtn = document.getElementById(prevId);
-      const nextBtn = document.getElementById(nextId);
-      let items = [], index = 0, timer = null, swapTimer = null;
+    /* 03 / INTERACTIVE FURNISHING CATALOG */
+    function initFurnishingCatalog(items) {
+      if (!items.length) return;
+      const stageImg = document.getElementById('furnishingStageImg');
+      const stageCaption = document.getElementById('furnishingStageCaption');
+      const thumbsWrap = document.getElementById('furnishingThumbs');
+      thumbsWrap.innerHTML = '';
 
-      function preload(i) {
-        if (!items.length) return;
-        const pre = new Image();
-        pre.decoding = 'async';
-        pre.src = items[i].src;
+      let active = 0;
+      const buttons = items.map((item, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thumb-btn' + (i === 0 ? ' active' : '');
+        btn.setAttribute('aria-label', item.caption || `Catalog item ${i + 1}`);
+        btn.innerHTML = `<img src="${item.src}" alt="${item.caption || ''}" decoding="async" />`;
+        btn.addEventListener('click', () => {
+          active = i;
+          updateStage();
+        });
+        thumbsWrap.appendChild(btn);
+        return btn;
+      });
+
+      function updateStage() {
+        const item = items[active];
+        stageImg.style.opacity = '0.25';
+        setTimeout(() => {
+          stageImg.src = item.src;
+          stageImg.alt = item.caption || 'Interior and furnishing catalog';
+          stageCaption.textContent = item.caption || '';
+          stageImg.style.opacity = '1';
+        }, 120);
+        buttons.forEach((b, idx) => b.classList.toggle('active', idx === active));
       }
 
-      function render(instant = false) {
-        if (!items.length) return;
-        const nextSrc = items[index].src;
-        clearTimeout(swapTimer);
-        const apply = () => {
-          img.src = nextSrc;
-          img.onload = () => img.classList.remove('is-swapping');
-          if (img.complete) img.classList.remove('is-swapping');
-        };
-        if (instant || !img.src) {
-          apply();
-        } else {
-          img.classList.add('is-swapping');
-          swapTimer = setTimeout(apply, 150);
-        }
-        preload((index + 1) % items.length);
-      }
-
-      function restartTimer() {
-        clearInterval(timer);
-        if (items.length > 1) {
-          timer = setInterval(() => {
-            index = (index + 1) % items.length;
-            render(false);
-          }, intervalMs);
-        }
-      }
-
-      function step(delta) {
-        if (!items.length) return;
-        index = (index + delta + items.length) % items.length;
-        render(false);
-        restartTimer();
-      }
-
-      prevBtn.addEventListener('click', () => step(-1));
-      nextBtn.addEventListener('click', () => step(1));
-
-      return {
-        setItems(nextItems) {
-          items = Array.isArray(nextItems) ? nextItems : [];
-          index = 0;
-          render(true);
-          restartTimer();
-        }
-      };
+      updateStage();
     }
-
-    const furnishingCarousel = createAutoCarousel({
-      imgId: 'furnishingImg',
-      prevId: 'furnishingPrev',
-      nextId: 'furnishingNext',
-      intervalMs: 4200
-    });
 
     fetch('services.json')
       .then((r) => r.json())
       .then((data) => {
-        furnishingCarousel.setItems(data.furnishing || []);
+        initFurnishingCatalog(data.furnishing || []);
       })
       .catch(() => {});
   </script>
